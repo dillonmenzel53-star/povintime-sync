@@ -13,5 +13,8 @@
   "stitanic2.py": "8813e047e059b9cfd869ff82d822f0c1",
   "stitanic3.py": "0650557e89024f290499aedda823eb6a"
  },
- "run": null
+ "run": {
+  "bat": "RUN-P3-STILLS.bat",
+  "id": "p3-stills-1"
+ }
 }
