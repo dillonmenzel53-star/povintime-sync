@@ -15,7 +15,7 @@
   "stitanic3.py": "16a4f5161b26ba0785353867af984a02"
  },
  "run": {
-  "bat": "RUN-P3-STILLS-V2.bat",
-  "id": "p3-stills-4"
+  "bat": "RUN-P3-RENDER.bat",
+  "id": "p3-render-1"
  }
 }
