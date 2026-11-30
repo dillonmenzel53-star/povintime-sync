@@ -1,0 +1,121 @@
+[
+ {
+  "key": "t1",
+  "who": "THOMAS",
+  "v": 1.0,
+  "dur": 2.4,
+  "text": "Up you go, Em. Howard — her other side."
+ },
+ {
+  "key": "h1",
+  "who": "HOWARD",
+  "v": 3.55,
+  "dur": 2.0,
+  "text": "I've got her. Easy now, miss."
+ },
+ {
+  "key": "e1",
+  "who": "EMMA",
+  "v": 5.75,
+  "dur": 2.6,
+  "text": "The locket — I can feel it. It's still there."
+ },
+ {
+  "key": "t2",
+  "who": "THOMAS",
+  "v": 8.55,
+  "dur": 2.6,
+  "text": "Keep it safe, Em. I'll find you. I promise."
+ },
+ {
+  "key": "o1",
+  "who": "OFFICER",
+  "v": 11.35,
+  "dur": 2.2,
+  "text": "Boat's full. You men — stand back."
+ },
+ {
+  "key": "e2",
+  "who": "EMMA",
+  "v": 13.7,
+  "dur": 1.6,
+  "text": "Tom — don't let go—"
+ },
+ {
+  "key": "t3",
+  "who": "THOMAS",
+  "v": 15.7,
+  "dur": 2.4,
+  "text": "I'm here! Eyes on me, Em — keep your eyes on me!"
+ },
+ {
+  "key": "e3",
+  "who": "EMMA",
+  "v": 19.225,
+  "dur": 1.8,
+  "text": "I see you! I'm not afraid!"
+ },
+ {
+  "key": "t4",
+  "who": "THOMAS",
+  "v": 22.275,
+  "dur": 2.6,
+  "text": "Good girl. Whatever happens — I'll find you."
+ },
+ {
+  "key": "t5",
+  "who": "THOMAS",
+  "v": 31.6417,
+  "dur": 2.4,
+  "text": "Howard! She's going up at the stern — hold on!"
+ },
+ {
+  "key": "h2",
+  "who": "HOWARD",
+  "v": 34.1917,
+  "dur": 1.8,
+  "text": "I'm here, lad. Right beside you."
+ },
+ {
+  "key": "t6",
+  "who": "THOMAS",
+  "v": 47.2043,
+  "dur": 2.0,
+  "text": "Hold on… just hold on…"
+ },
+ {
+  "key": "c1",
+  "who": "CREWMAN",
+  "v": 51.2274,
+  "dur": 2.0,
+  "text": "Easy, sir. Up you come."
+ },
+ {
+  "key": "t7",
+  "who": "THOMAS",
+  "v": 55.5607,
+  "dur": 2.6,
+  "text": "The man with us — grey coat. Did anyone see him?"
+ },
+ {
+  "key": "e4",
+  "who": "EMMA",
+  "v": 58.6607,
+  "dur": 1.8,
+  "text": "Tom! Tom — I'm here!"
+ },
+ {
+  "key": "t8",
+  "who": "THOMAS",
+  "v": 60.6107,
+  "dur": 1.6,
+  "text": "Em. Oh, God. Em."
+ },
+ {
+  "key": "t9",
+  "who": "THOMAS",
+  "v": 65.7536,
+  "dur": 2.6,
+  "text": "I promised her I'd come and find her. And I did."
+ }
+]
