@@ -368,8 +368,8 @@ def lpath(keys, v):
             u = (v - a[0]) / (b[0] - a[0]); return tuple(L(p, q, u) for p, q in zip(a[1:], b[1:]))
     return tuple(keys[-1][1:])
 def emma_deck3(v): return lpath([(0, -3.55, 38.4), (3.2, -3.55, 38.4), (4.6, -4.35, 38.1), (5.5, -4.95, 37.45)], v)
-def howard_sink(v): return lpath([(29, -3.0, 41.5), (38, -1.5, 47.0), (44, 0.2, 51.5), (49, 0.4, 52.6)], v)
-def bgd1_sink(v): return lpath([(29, -1.2, 44.5), (46, -2.2, 54.0)], v)
+def howard_sink(v): return lpath([(29, -3.35, 44.3), (36, -2.65, 48.8), (42, -1.45, 52.8), (46, -0.65, 54.8), (49, -0.45, 55.3)], v)
+def bgd1_sink(v): return lpath([(29, -1.2, 44.5), (46, -2.3, 54.0)], v)
 def bgd2_sink(v): return lpath([(29, -3.1, 43.5), (46, -3.3, 51.0)], v)
 def bgc_sink(v): return lpath([(29, 0.8, 38.9), (46, 2.2, 52.0)], v)
 def bgs1_sink(v): return lpath([(29, 2.6, 41.5), (46, 3.0, 55.0)], v)
@@ -442,8 +442,8 @@ def cam_sink(v):
     z = spath([(29, 1.60, 0), (46, 1.60, 0), (47.5, 1.05, 0), (49, 0.18, 0)], v)[0]
     roll = sched(v, [(29, 0.0), (38, 0.05), (45, 0.13), (47, 0.22), (49, 0.48)])
     sh = shake(v, 45.5, 3.5, 0.05, 9.0)
-    lst = [(29, (-1.5, 47.0, 1.45)), (36, (-0.6, 50.5, 1.45)), (42, (0.2, 51.5, 1.45)),
-           (45, (2.0, 56.0, 2.6)), (47.5, (0.4, 53.0, 0.6))]
+    lst = [(29, (-2.6, 49.5, 1.45)), (36, (-2.0, 52.5, 1.45)), (42, (-1.1, 55.0, 1.45)),
+           (45, (-0.2, 56.5, 2.4)), (47.5, (0.4, 53.0, 0.6))]
     return dict(loc=(x + sh[0], y + sh[1], z + sh[2]), look=looks(v, lst), lens=22, roll=roll)
 def cam_sea(v):
     x, y = spath([(49, 200, -16.5), (52, 200, -11.0), (55, 200, -6.5), (56.5, 200, -4.6), (58, 200, -3.1), (59, 200, -2.9)], v)
@@ -459,8 +459,8 @@ def cam_dawn(v):
            (67.0, (294.3, 7.2, 4.4)), (69.8, (294.3, 7.2, 4.4)), (70.8, (303.2, 12.4, 4.35)), (73.0, (302.6, 12.2, 4.30))]
     return dict(loc=(x, y, z + 0.004 * math.sin(v * 1.2)), look=looks(v, lst), lens=22)
 def cam_ny(v):
-    lst = [(76, (400.15, 0.85, 1.28)), (77.6, (400.15, 0.85, 1.28)), (78.2, (399.95, -0.02, 0.80)),
-           (79.4, (399.95, -0.02, 0.80)), (80.2, (400.15, 0.85, 1.30))]
+    lst = [(76, (400.15, 0.85, 1.28)), (77.6, (400.15, 0.85, 1.28)), (78.2, (400.0, 0.18, 0.95)),
+           (79.4, (400.0, 0.18, 0.95)), (80.2, (400.15, 0.85, 1.30))]
     return dict(loc=(400 + 0.006 * math.sin(v * 0.9), -0.85, 1.16 + 0.004 * math.sin(v * 1.1)), look=looks(v, lst), lens=24)
 def set_cam(v):
     c = {'deck3': cam_deck3, 'lower': cam_lower, 'sink': cam_sink, 'sea': cam_sea, 'dawn': cam_dawn, 'ny': cam_ny}[shot_of(v)](v)
@@ -616,7 +616,7 @@ def animate(v):
         for _g in LAMPPOSTS: _g.hide_render = not _deck_on
         SEAL[0].data.energy = 13.0 if shot == 'sea' else 0.0
         DAWNL[0].data.energy = 60.0 if shot == 'dawn' else 0.0
-        for _o in NYLS: _o.data.energy = (26.0 if _o.data.type == 'POINT' else 30.0) if shot == 'ny' else 0.0
+        for _o in NYLS: _o.data.energy = (34.0 if _o.data.type == 'POINT' else 30.0) if shot == 'ny' else 0.0
         BGN[0].inputs[1].default_value = 0.55 if shot == 'dawn' else (0.34 if shot == 'ny' else 0.30)
         SUNL[0].data.energy = 0.85 if shot == 'dawn' else 0.22
         for _s in STARS: _s.hide_render = shot in ('dawn', 'ny')
@@ -681,7 +681,7 @@ def _hands(v, shot):
     elif shot == 'ny':
         if v > 76.8:           # left hand open on the table, palm up, waiting for the locket
             _curl = 0.1 if v < 79.2 else 0.8
-            place_arm(ARM_L, FING_L, True, (-0.17, -0.50, -0.58), (-0.35, 0, -0.05), curl=_curl)
+            place_arm(ARM_L, FING_L, True, (-0.17, -0.44, -0.62), (-0.35, 0, -0.05), curl=_curl)
 
 # ================================================================== collision check (spom pattern, as Part 2)
 _BVH = None
