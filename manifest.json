@@ -9,20 +9,24 @@
   "RUN-P3-STILLS.bat": "bb09e8679f73dee1ebb5c2bbcfb6a03e",
   "RUN-POMPEII-P1-RENDER.bat": "38c30fe1e501bb4470f8e36b64dd9dbb",
   "RUN-POMPEII-P2-RENDER.bat": "2cba3766697d4c4bb03bfa337e7363d1",
+  "RUN-POMPEII-P3-RENDER.bat": "2fc26188464b66c7da4de05d55f9cc06",
   "pit-sync.ps1": "eb5d0fac4ee9530ee895141e34fa907e",
   "pnk1lines.json": "bca5323c687a4b4531d236da903d8e60",
   "pnk1warp.json": "65fcf35abc90fae2cb821e21276183eb",
+  "pp3lines.json": "5efd973b54705882a8bbc28e93eb7bc8",
+  "pp3warp.json": "d0e0a9f63b2e0276462e665e8ddccc11",
   "ptit2lines.json": "91e9d890e7e77384442401fd206f3f6e",
   "ptit2warp.json": "2562c79dacdd45a64c497aaf8db901b4",
   "ptit3lines.json": "1a558990a5ff3f181ad5081bec62ccfc",
   "ptit3warp.json": "53aee50f0297a386e239105b77445850",
   "snk1.py": "41e174d98e7c9294d65408dacf5cb69d",
   "spom2.py": "00ca11dc1d9ce927813f5602c3d4c82e",
+  "spom3.py": "4d69adc1518969fdaa38d2c7de58695f",
   "stitanic2.py": "8813e047e059b9cfd869ff82d822f0c1",
   "stitanic3.py": "16a4f5161b26ba0785353867af984a02"
  },
  "run": {
-  "bat": "RUN-POMPEII-P2-RENDER.bat",
-  "id": "pompeii-p2-render-1"
+  "bat": "RUN-POMPEII-P3-RENDER.bat",
+  "id": "pompeii-p3-render-1"
  }
 }
