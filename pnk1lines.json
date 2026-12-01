@@ -1,0 +1,114 @@
+[
+ {
+  "key": "b1",
+  "who": "BROADCAST",
+  "v": 0.99,
+  "dur": 3.2,
+  "text": "The factories have passed every quota. All is well."
+ },
+ {
+  "key": "m1",
+  "who": "MOTHER",
+  "v": 4.91,
+  "dur": 2.6,
+  "text": "Eat, Minjun. The factory will not wait for you."
+ },
+ {
+  "key": "j1",
+  "who": "MINJUN",
+  "v": 7.96,
+  "dur": 2.6,
+  "text": "Another day of bolts and quotas, Mother."
+ },
+ {
+  "key": "m2",
+  "who": "MOTHER",
+  "v": 11.01,
+  "dur": 3.0,
+  "text": "Keep your head down. Men who are noticed... disappear."
+ },
+ {
+  "key": "m3",
+  "who": "MOTHER",
+  "v": 15.945,
+  "dur": 3.4,
+  "text": "Not today. Today you listen to me. I have been saving, Minjun."
+ },
+ {
+  "key": "j2",
+  "who": "MINJUN",
+  "v": 19.93,
+  "dur": 1.8,
+  "text": "Saving? Saving what, Mother?"
+ },
+ {
+  "key": "m4",
+  "who": "MOTHER",
+  "v": 22.27,
+  "dur": 3.4,
+  "text": "Money. Dried fish. Dry clothes. Everything a man needs to walk far."
+ },
+ {
+  "key": "j3",
+  "who": "MINJUN",
+  "v": 26.3,
+  "dur": 2.8,
+  "text": "If they catch me... they will take you too."
+ },
+ {
+  "key": "m5",
+  "who": "MOTHER",
+  "v": 29.73,
+  "dur": 3.0,
+  "text": "Then do not be caught. I did not raise a ghost."
+ },
+ {
+  "key": "m6",
+  "who": "MOTHER",
+  "v": 33.765,
+  "dur": 3.8,
+  "text": "The broker's man came. The river is watched \u2014 but the ice is coming."
+ },
+ {
+  "key": "j4",
+  "who": "MINJUN",
+  "v": 38.15,
+  "dur": 2.8,
+  "text": "Tonight, the water. Or winter... on the ice."
+ },
+ {
+  "key": "m7",
+  "who": "MOTHER",
+  "v": 41.49,
+  "dur": 3.2,
+  "text": "The water is fast. But the ice does not forgive either."
+ },
+ {
+  "key": "j5",
+  "who": "MINJUN",
+  "v": 45.23,
+  "dur": 2.6,
+  "text": "Either way, I go. I will not die here slowly."
+ },
+ {
+  "key": "m8",
+  "who": "MOTHER",
+  "v": 52.108,
+  "dur": 2.6,
+  "text": "Go, then. And do not look back at me."
+ },
+ {
+  "key": "j6",
+  "who": "MINJUN",
+  "v": 55.39,
+  "dur": 3.0,
+  "text": "When I am safe, I will send for you. I swear it."
+ },
+ {
+  "key": "m9",
+  "who": "MOTHER",
+  "v": 59.258,
+  "dur": 2.2,
+  "text": "Live, Minjun. That is enough."
+ }
+]
