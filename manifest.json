@@ -10,6 +10,7 @@
   "RUN-POMPEII-P1-RENDER.bat": "38c30fe1e501bb4470f8e36b64dd9dbb",
   "RUN-POMPEII-P2-RENDER.bat": "2cba3766697d4c4bb03bfa337e7363d1",
   "RUN-POMPEII-P3-RENDER.bat": "2fc26188464b66c7da4de05d55f9cc06",
+  "RUN-VIET1-RENDER.bat": "a61726d6db5d7e49f2747c945f652d43",
   "RUN-VIET1-STILLS.bat": "7d6d6945944d39560377506f54cb62ec",
   "pit-sync.ps1": "eb5d0fac4ee9530ee895141e34fa907e",
   "pnk1lines.json": "bca5323c687a4b4531d236da903d8e60",
@@ -30,7 +31,7 @@
   "sviet1.py": "c1803560d942c6fb8562382c91d354ee"
  },
  "run": {
-  "bat": "RUN-VIET1-STILLS.bat",
-  "id": "viet1-stills-1"
+  "bat": "RUN-VIET1-RENDER.bat",
+  "id": "viet1-render-1"
  }
 }
