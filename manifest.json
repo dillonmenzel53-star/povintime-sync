@@ -14,6 +14,7 @@
   "RUN-VIET1-RENDER.bat": "a61726d6db5d7e49f2747c945f652d43",
   "RUN-VIET1-RENDER2.bat": "48a63ffa605c2e5141d47cde9fd2a41c",
   "RUN-VIET1-STILLS.bat": "7d6d6945944d39560377506f54cb62ec",
+  "STOP-RENDER.bat": "a4ef3a238f44c357a1b93da76dff6232",
   "chernobyl/BUILD_GUIDE.md": "745849f554873aedd24edd3841182048",
   "chernobyl/HANDOFF_Chernobyl_Part1.md": "eb36743ffa56b0aac6192ad83c5ca06a",
   "chernobyl/OPENROUTER_PROMPT.md": "984e9c306ff40082e158f47d0d487924",
@@ -59,7 +60,7 @@
   "sviet1.py": "6a69fff1716e7e8e73728f3616a02b80"
  },
  "run": {
-  "bat": "RUN-CHERNOBYL-RENDER.bat",
-  "id": "chernobyl-render-1"
+  "bat": "STOP-RENDER.bat",
+  "id": "stop-render-1"
  }
 }
