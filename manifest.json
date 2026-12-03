@@ -1,5 +1,6 @@
 {
  "files": {
+  "RUN-CHERNOBYL-RENDER.bat": "a052e70eb20e29ea90ddf8d19f9783c1",
   "RUN-NK1-STILLS.bat": "c79969494746a28db55a5ce8bfc0f3a3",
   "RUN-P2-RENDER.bat": "34b3464708e77f1d4a3995e2c3bfda93",
   "RUN-P2-STILLS.bat": "188dc880fb7be39bb8176b27ead77afd",
@@ -13,6 +14,32 @@
   "RUN-VIET1-RENDER.bat": "a61726d6db5d7e49f2747c945f652d43",
   "RUN-VIET1-RENDER2.bat": "48a63ffa605c2e5141d47cde9fd2a41c",
   "RUN-VIET1-STILLS.bat": "7d6d6945944d39560377506f54cb62ec",
+  "chernobyl/BUILD_GUIDE.md": "745849f554873aedd24edd3841182048",
+  "chernobyl/HANDOFF_Chernobyl_Part1.md": "eb36743ffa56b0aac6192ad83c5ca06a",
+  "chernobyl/OPENROUTER_PROMPT.md": "984e9c306ff40082e158f47d0d487924",
+  "chernobyl/RULES.md": "7804d55cd5eb37a59c0ce93b46336311",
+  "chernobyl/RUN-CHERNOBYL-RENDER.bat": "66c7801e37e66dd7fc6af2e6fd0fd737",
+  "chernobyl/RUN-CHERNOBYL-STILLS.bat": "95188f25f814ba3525ff6a9b6c038874",
+  "chernobyl/chaudio.py": "e867fe1c3658cb8eb1f0d3ae81c0b44e",
+  "chernobyl/chcomp.py": "b4447cba8e294e2b506290d8e72d42b6",
+  "chernobyl/gen_voices.py": "a2557a62960a5c2b0bb3d55917fc7308",
+  "chernobyl/mktex.py": "fac4ba275d20ba4507e9ba26dbc2bf52",
+  "chernobyl/pch1lines.json": "eec223b4308d181eede0a3ae78b7b98e",
+  "chernobyl/pombase.py": "fb54fb587c86b74802b02320ec10f48b",
+  "chernobyl/schern.py": "ba080a5d64eb5fca198bdf09402fb524",
+  "chernobyl/tex/ch_carpet.png.b64": "864c50f38ab5e595a412fb0e3905c5a0",
+  "chernobyl/tex/ch_check.png.b64": "05d097718d629ea6a8087842e02611b9",
+  "chernobyl/tex/ch_door.png.b64": "83337dfaf723ceab383e7c63937cecbb",
+  "chernobyl/tex/ch_facade_day.png.b64": "aae541ba2f51e66d9a23646b6237b9ed",
+  "chernobyl/tex/ch_facade_night.png.b64": "9d3f6a3abfa8b4c44e4d2ee00717a0a7",
+  "chernobyl/tex/ch_parquet.png.b64": "0de0d3bbba99e82f50924b8b47bffff6",
+  "chernobyl/tex/ch_sky_day.png.b64": "00aede057cfabc9473f81e4d5474dc5f",
+  "chernobyl/tex/ch_sky_night.png.b64": "9514a9a5c5c526d0ef541e1e4d367d33",
+  "chernobyl/tex/ch_sky_sunset.png.b64": "36ba3fee6d9da56d543ea811632dcbd0",
+  "chernobyl/tex/ch_stairwall.png.b64": "61bbb146a7789a25fcefa961804e6cd2",
+  "chernobyl/tex/ch_tiles.png.b64": "d765fb7a64e653e6384365f9dc6e3ce0",
+  "chernobyl/tex/ch_wall_warm.png.b64": "1a2184646a885d35711528ce0f40d10e",
+  "chernobyl/tex/ch_wallpaper.png.b64": "11fbf174a586d0c09b9c6870cf115d8f",
   "pit-sync.ps1": "eb5d0fac4ee9530ee895141e34fa907e",
   "pnk1lines.json": "bca5323c687a4b4531d236da903d8e60",
   "pnk1warp.json": "65fcf35abc90fae2cb821e21276183eb",
@@ -32,7 +59,7 @@
   "sviet1.py": "6a69fff1716e7e8e73728f3616a02b80"
  },
  "run": {
-  "bat": "RUN-VIET1-RENDER2.bat",
-  "id": "viet1-render-2"
+  "bat": "RUN-CHERNOBYL-RENDER.bat",
+  "id": "chernobyl-render-1"
  }
 }
