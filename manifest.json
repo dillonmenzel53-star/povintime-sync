@@ -14,7 +14,6 @@
   "RUN-VIET1-RENDER.bat": "a61726d6db5d7e49f2747c945f652d43",
   "RUN-VIET1-RENDER2.bat": "48a63ffa605c2e5141d47cde9fd2a41c",
   "RUN-VIET1-STILLS.bat": "7d6d6945944d39560377506f54cb62ec",
-  "STOP-RENDER.bat": "a4ef3a238f44c357a1b93da76dff6232",
   "chernobyl/BUILD_GUIDE.md": "745849f554873aedd24edd3841182048",
   "chernobyl/HANDOFF_Chernobyl_Part1.md": "eb36743ffa56b0aac6192ad83c5ca06a",
   "chernobyl/OPENROUTER_PROMPT.md": "984e9c306ff40082e158f47d0d487924",
@@ -57,10 +56,29 @@
   "spom3.py": "4d69adc1518969fdaa38d2c7de58695f",
   "stitanic2.py": "8813e047e059b9cfd869ff82d822f0c1",
   "stitanic3.py": "16a4f5161b26ba0785353867af984a02",
-  "sviet1.py": "6a69fff1716e7e8e73728f3616a02b80"
+  "sviet1.py": "6a69fff1716e7e8e73728f3616a02b80",
+  "RUN-NATIVITY-RENDER.bat": "76dbcb68950360d1763dcd3fea3ea09c",
+  "nativity/pombase.py": "fb54fb587c86b74802b02320ec10f48b",
+  "nativity/snat1.py": "fccffd56e2abe879679c4466709323c3",
+  "nativity/snat2.py": "86fdad61ea7a605dbdf6c147f0e27272",
+  "nativity/snat3.py": "7e36b5fb7794a27f7dddf28b7a75aa2d",
+  "nativity/pnat1lines.json": "46da42e1495c1571771954f5d4e39cb1",
+  "nativity/pnat2lines.json": "490c2da5cdefa4be6dd0062602c29d80",
+  "nativity/pnat3lines.json": "ef706efd19eee6215fa11d05a5e52bd8",
+  "nativity/tex/nt_cloth.png.b64": "75400dd6b4baad217413ad63614f666d",
+  "nativity/tex/nt_dirt.png.b64": "837811f45c60fca74d225b0a61bef66b",
+  "nativity/tex/nt_field.png.b64": "54dc20a0f60c96329b9c8e584c20565c",
+  "nativity/tex/nt_stone.png.b64": "429e2dc0cc7e96ac4f5f8ac23c9f9d9f",
+  "nativity/tex/nt_wood.png.b64": "1c65b4333f05647ea7fd6958f5ff6b84",
+  "nativity/tex/nt_hay.png.b64": "b0caf82b230224f681dadbb40ceeafa9",
+  "nativity/tex/nt_floor.png.b64": "3ec31207329dd55db707c8c6e70028fd",
+  "nativity/tex/ch_sky_day.png.b64": "00aede057cfabc9473f81e4d5474dc5f",
+  "nativity/tex/ch_sky_sunset.png.b64": "36ba3fee6d9da56d543ea811632dcbd0",
+  "nativity/tex/ch_sky_night.png.b64": "9514a9a5c5c526d0ef541e1e4d367d33",
+  "nativity/tex/np_sky_dawn.png.b64": "e2c8e6bedeea0c25307a30ecd5a488c3"
  },
  "run": {
-  "bat": "STOP-RENDER.bat",
-  "id": "stop-render-1"
+  "bat": "RUN-NATIVITY-RENDER.bat",
+  "id": "nativity-render-1"
  }
 }
