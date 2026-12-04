@@ -171,10 +171,11 @@
   "spom3.py": "4d69adc1518969fdaa38d2c7de58695f",
   "stitanic2.py": "8813e047e059b9cfd869ff82d822f0c1",
   "stitanic3.py": "16a4f5161b26ba0785353867af984a02",
-  "sviet1.py": "6a69fff1716e7e8e73728f3616a02b80"
+  "sviet1.py": "6a69fff1716e7e8e73728f3616a02b80",
+  "RUN-NATIVITY-V3-S8.bat": "976e267a270704b82f9450654357557b"
  },
  "run": {
-  "bat": "RUN-NATIVITY-V3.bat",
-  "id": "nativity-v3-render-1"
+  "bat": "RUN-NATIVITY-V3-S8.bat",
+  "id": "nativity-v3-render-2"
  }
 }
