@@ -44,8 +44,8 @@ def villager(name, skin, top, who=None, h=1.0, female=False, kid=False, beard=No
     return P
 def staff_in_hand(P):
     g = empty(P.name + 'staff', (0, -0.02, -0.3), P.hand)
-    cyl('spole', 0.02, 1.55, (0, -0.1, -0.45), '#7a5c38', g, rot=(0.5, 0, 0), static=False, verts=8)
-    cyl('scrook', 0.018, 0.3, (0, -0.02, 0.42), '#7a5c38', g, rot=(1.0, 0, 0), static=False, verts=8)
+    cyl('spole', 0.02, 1.55, (0, 0, 0.28), '#7a5c38', g, static=False, verts=8)
+    cyl('scrook', 0.018, 0.3, (0, -0.13, 1.14), '#7a5c38', g, rot=(1.0, 0, 0), static=False, verts=8)
     return g
 def shepherd(name, skin, top, who=None, h=1.0, beard=None):
     P = villager(name, skin, top, who=who, h=h, beard=beard)
@@ -95,9 +95,9 @@ cyl('staffcrook', 0.019, 0.34, (0, -0.13, 0.95), '#7a5c38', STAFF, rot=(1.1, 0, 
 sphere('staffknob', (0.035, 0.035, 0.035), (0, 0, 0.86), '#8a6a42', STAFF, seg=10, ring=6)
 def staff_pose(mode):
     if mode == 'none':
-        STAFF.location = cam_local((0, 0, -5)); return
+        STAFF.location = cam_local((0, 0, 5)); return
     if mode == 'plant': off, tilt = (0.30, -0.52, -0.72), 0.12
-    elif mode == 'carry': off, tilt = (0.26, -0.55, -0.55), 0.62
+    elif mode == 'carry': off, tilt = (0.17, -0.52, -0.72), 0.10
     else: off, tilt = (0.28, -0.54, -0.62), 0.35
     STAFF.location = cam_local(off)
     e = Euler((math.radians(-90) + tilt, 0, 0.06))
@@ -248,7 +248,18 @@ GLOW = sphere('glow', (16, 10, 7), (FX - 4, -120, 26), '#ffe9b8', dyn=True, seg=
 for i in range(6):
     a0 = i * (2 * math.pi / 6)
     sphere('firestone', (0.16, 0.14, 0.12), (FX + 2.5 + math.cos(a0) * 0.55, 6 + math.sin(a0) * 0.55, 0.08), '#7d7264', seg=8, ring=6)
-EMBER = box('ember', (0.5, 0.5, 0.12), (FX + 2.5, 6, 0.10), '#ff8a3c', dyn=True, flat=True, emit=1.8)
+EMBER = box('ember', (0.44, 0.44, 0.10), (FX + 2.5, 6, 0.09), '#ff8a3c', dyn=True, flat=True, emit=1.3)
+for a0 in (0.3, 2.4, 4.4):
+    cyl('log', 0.045, 0.55, (FX + 2.5, 6, 0.14), '#4a3421', rot=(1.35, 0, a0), verts=8)
+FLAMES = []
+FLAME_BASE = []
+for (rx, ry, rz, lx, ly, lz, col, em) in ((0.20, 0.20, 0.42, 2.50, 6.00, 0.40, '#ff7a1e', 1.6),
+                                          (0.13, 0.13, 0.30, 2.47, 6.03, 0.36, '#ffb52e', 2.0),
+                                          (0.07, 0.07, 0.18, 2.50, 6.00, 0.28, '#fff3b0', 2.6),
+                                          (0.09, 0.09, 0.22, 2.31, 5.87, 0.30, '#ff8a2a', 1.7),
+                                          (0.08, 0.08, 0.19, 2.67, 6.15, 0.27, '#ff8a2a', 1.7)):
+    _fl = sphere('flame', (rx, ry, rz), (FX + lx, ly, lz), col, dyn=True, seg=7, ring=5, emit=em)
+    FLAMES.append(_fl); FLAME_BASE.append((rx, ry, rz))
 for i, (rx, ry) in enumerate(((4.6, 7.5), (0.6, 8.2))):
     box('bedroll', (0.8, 2.0, 0.14), (FX + rx, ry, 0.07), '#8a7358', img='nat_weave.png', tile=0.3, rot=(0, 0, 0.4 * i))
 cyl('jar', 0.22, 0.55, (FX + 1.2, 4.6, 0.27), '#9a6a48', verts=12)
@@ -270,13 +281,16 @@ SETCHARS = {'S1': [MICAH_R, TOBI_R, SOLD1], 'S2': [MICAH_T, TOBI_T, INNK, JOSEPH
             'S3': [MICAH_F, TOBI_F], 'S4': [MICAH_F, TOBI_F]}
 for _sh in SETCHARS: SETCHARS[_sh] = list(SETCHARS[_sh]) + LIFE.people(_sh)
 FISTCHK = ()
-DYN = [STAR, STARHALO, GLOW, EMBER]
+DYN = [STAR, STARHALO, GLOW, EMBER] + FLAMES
 post_build(DYN, outline_extra=list(STAFF.children_recursive) + list(LAMBPOV.children_recursive))
 
 # ================================================================== animation (leads/camera verbatim from the locked build)
 def animate(t):
     sh = shot_of(t) or 'S1'
     LIFE.update(t, sh)
+    for _fi, _fl in enumerate(FLAMES):
+        _fb = FLAME_BASE[_fi]; _fp = 1.0 + 0.15 * math.sin(t * 11.0 + _fi * 2.1) + 0.06 * math.sin(t * 23.7 + _fi * 4.3)
+        _fl.scale = (_fb[0] * _fp, _fb[1] * _fp, _fb[2] * (1.0 + 0.26 * math.sin(t * 13.3 + _fi * 1.7)))
     for c in CHARS: hide([c.root] + list(c.root.children_recursive), c not in SETCHARS.get(sh, []))
     hide([CART] + list(CART.children_recursive), sh != 'S1')
     hide([CARTDONK] + list(CARTDONK.children_recursive), sh != 'S1')
