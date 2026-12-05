@@ -2,6 +2,8 @@
  "files": {
   "RUN-CHERNOBYL-RENDER.bat": "a052e70eb20e29ea90ddf8d19f9783c1",
   "RUN-NATIVITY-RENDER.bat": "76dbcb68950360d1763dcd3fea3ea09c",
+  "RUN-NATIVITY-V3-FIX.bat": "a759c10a00da9fbbde2ea5fcd901ee14",
+  "RUN-NATIVITY-V3-S8.bat": "976e267a270704b82f9450654357557b",
   "RUN-NATIVITY-V3.bat": "d47b80ac267f1138a86a6ae87d6caea4",
   "RUN-NK1-STILLS.bat": "c79969494746a28db55a5ce8bfc0f3a3",
   "RUN-P2-RENDER.bat": "34b3464708e77f1d4a3995e2c3bfda93",
@@ -46,7 +48,7 @@
   "nativity-v3/part1/pnat1lines.json": "46da42e1495c1571771954f5d4e39cb1",
   "nativity-v3/part1/pombase.py": "fb54fb587c86b74802b02320ec10f48b",
   "nativity-v3/part1/povworld.py": "01bb009c8cae51005b44bf9a1ccd2700",
-  "nativity-v3/part1/snat1.py": "8815b1ce054b5ed315558cdc2c8683a2",
+  "nativity-v3/part1/snat1.py": "f287bd03683e18b22c165bf8957a147f",
   "nativity-v3/part1/tex/ch_carpet.png.b64": "864c50f38ab5e595a412fb0e3905c5a0",
   "nativity-v3/part1/tex/ch_check.png.b64": "05d097718d629ea6a8087842e02611b9",
   "nativity-v3/part1/tex/ch_door.png.b64": "83337dfaf723ceab383e7c63937cecbb",
@@ -82,7 +84,7 @@
   "nativity-v3/part2/pnat2lines.json": "490c2da5cdefa4be6dd0062602c29d80",
   "nativity-v3/part2/pombase.py": "fb54fb587c86b74802b02320ec10f48b",
   "nativity-v3/part2/povworld.py": "01bb009c8cae51005b44bf9a1ccd2700",
-  "nativity-v3/part2/snat2.py": "5d87ed003677a7543606ad3004b870cb",
+  "nativity-v3/part2/snat2.py": "ff0fb26456ed1a952b03a6e770d4ac7e",
   "nativity-v3/part2/tex/ch_carpet.png.b64": "864c50f38ab5e595a412fb0e3905c5a0",
   "nativity-v3/part2/tex/ch_check.png.b64": "05d097718d629ea6a8087842e02611b9",
   "nativity-v3/part2/tex/ch_door.png.b64": "83337dfaf723ceab383e7c63937cecbb",
@@ -118,7 +120,7 @@
   "nativity-v3/part3/pnat3lines.json": "ef706efd19eee6215fa11d05a5e52bd8",
   "nativity-v3/part3/pombase.py": "fb54fb587c86b74802b02320ec10f48b",
   "nativity-v3/part3/povworld.py": "01bb009c8cae51005b44bf9a1ccd2700",
-  "nativity-v3/part3/snat3.py": "43da8b88fa5ff16c7f2cc80f7020bb9c",
+  "nativity-v3/part3/snat3.py": "b91b3de29819838fc5887aa46adbb442",
   "nativity-v3/part3/tex/ch_carpet.png.b64": "864c50f38ab5e595a412fb0e3905c5a0",
   "nativity-v3/part3/tex/ch_check.png.b64": "05d097718d629ea6a8087842e02611b9",
   "nativity-v3/part3/tex/ch_door.png.b64": "83337dfaf723ceab383e7c63937cecbb",
@@ -171,11 +173,10 @@
   "spom3.py": "4d69adc1518969fdaa38d2c7de58695f",
   "stitanic2.py": "8813e047e059b9cfd869ff82d822f0c1",
   "stitanic3.py": "16a4f5161b26ba0785353867af984a02",
-  "sviet1.py": "6a69fff1716e7e8e73728f3616a02b80",
-  "RUN-NATIVITY-V3-S8.bat": "976e267a270704b82f9450654357557b"
+  "sviet1.py": "6a69fff1716e7e8e73728f3616a02b80"
  },
  "run": {
-  "bat": "RUN-NATIVITY-V3-S8.bat",
-  "id": "nativity-v3-render-2"
+  "bat": "RUN-NATIVITY-V3-FIX.bat",
+  "id": "nativity-v3-fix-1"
  }
 }
