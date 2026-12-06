@@ -134,6 +134,95 @@ def barrel(x, y, z, col='#8a3a2a'):
     cyl('barband', 0.335, 0.07, (x, y, z + 0.18), '#3a3a3e', verts=12)
     cyl('barband', 0.335, 0.07, (x, y, z + 0.72), '#3a3a3e', verts=12)
 
+# ------------------------------------------------------------------ pass 2 (2026-12-06): make it read as a ZOO
+# glass viewing panes (same construction as the Louvre pack's glass: transparent BSDF
+# blended with a faint tint emission; not static, so it never enters the collision BVH)
+_GLASS = {}
+def glass_mat(tint='#d7ecf2', alpha=0.16):
+    if tint in _GLASS: return _GLASS[tint]
+    m = bpy.data.materials.new('glass'); m.use_nodes = True; nt = m.node_tree; N = nt.nodes
+    for n in list(N):
+        if n.type != 'OUTPUT_MATERIAL': N.remove(n)
+    out = [n for n in N if n.type == 'OUTPUT_MATERIAL'][0]
+    tr = N.new('ShaderNodeBsdfTransparent'); em = N.new('ShaderNodeEmission'); em.inputs[0].default_value = (*lin(tint), 1); em.inputs[1].default_value = 0.9
+    mx = N.new('ShaderNodeMixShader'); mx.inputs[0].default_value = alpha
+    nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs[0])
+    for k_, v_ in (('surface_render_method', 'BLENDED'), ('blend_method', 'BLEND'), ('use_backface_culling', False)):
+        try: setattr(m, k_, v_)
+        except Exception: pass
+    try: m.shadow_method = 'NONE'
+    except Exception: pass
+    m.diffuse_color = (*lin(tint), alpha); _GLASS[tint] = m; return m
+def glass_box(name, size, loc, tint='#d7ecf2', alpha=0.16):
+    me = cube_mesh().copy(); me.materials.clear(); me.materials.append(glass_mat(tint, alpha))
+    o = bpy.data.objects.new(name, me); o.location = loc; o.scale = size; o.visible_shadow = False
+    NOLINE.add(o.name); link(o, None, False); return o
+
+def pavilion(x, y, w, d, h, wall='#e6ddca', roof='#7a4a26', rot=0.0, img='nat_lime.png'):
+    """a zoo pavilion: textured walls, steep diamond-section pitched roof, door + windows
+    on the front face (local -y, yawed by rot)"""
+    box('pav', (w, d, h), (x, y, h / 2), wall, rot=(0, 0, rot), img=img, tile=3.0)
+    s = 0.42 * d
+    box('pavroof', (w + 0.7, s, s), (x, y, h + 0.297 * d - 0.35), roof, rot=(math.pi / 4, 0, rot))
+    F = (math.sin(rot), -math.cos(rot)); Lf = (math.cos(rot), math.sin(rot))
+    fx, fy = x + F[0] * (d / 2 + 0.03), y + F[1] * (d / 2 + 0.03)
+    box('pavdoor', (1.3, 0.1, 2.3), (fx, fy, 1.15), '#3a3230', rot=(0, 0, rot))
+    for sgn in (-1, 1):
+        wx, wy = fx + Lf[0] * sgn * w / 4, fy + Lf[1] * sgn * w / 4
+        box('pavwin', (1.5, 0.08, 1.1), (wx, wy, h * 0.55), '#2a3644', rot=(0, 0, rot))
+
+def sign_tower(x, y, h=13.0):
+    """tall entrance/sign tower: two posts, a green board with the zoo sign, a cap"""
+    for sx in (-1, 1): cyl('twrpost', 0.16, h, (x + sx * 3.0, y, h / 2), '#5a4030', verts=10)
+    box('twrbeam', (7.4, 0.5, 0.6), (x, y, h - 0.4), '#5a4030')
+    box('twrbd', (7.6, 0.18, 2.9), (x, y, h - 2.2), '#14532d')
+    plane_img('twrsign', 7.4, 2.7, (x, y - 0.12, h - 2.2), (math.pi / 2, 0, math.pi), 'h_sign.png')
+    box('twrcap', (7.8, 0.7, 0.25), (x, y, h + 0.05), '#7a4a26')
+
+def banner_pole(x, y, col):
+    cyl('bpole', 0.05, 5.6, (x, y, 2.8), '#3a3f45', verts=8)
+    box('bflag', (0.06, 0.85, 1.7), (x + 0.46, y, 4.55), col)
+    box('bflagband', (0.065, 0.85, 0.32), (x + 0.46, y, 5.05), '#f0e6d2')
+    sphere('bpolecap', (0.09, 0.09, 0.09), (x, y, 5.65), '#c99a2e', seg=8, ring=6)
+
+def lamp_post(x, y):
+    cyl('lamp', 0.06, 3.4, (x, y, 1.7), '#2a2e33', verts=8)
+    sphere('lampgl', (0.14, 0.14, 0.14), (x, y, 3.5), '#fff2c0', emit=1.6, seg=8, ring=6)
+
+def tree_row(x0, y0, x1, y1, n, seed, smin=1.25, smax=1.95, avoid=()):
+    r = random.Random(seed)
+    for k in range(n):
+        u = k / max(1, n - 1) if n > 1 else 0.5
+        x = L(x0, x1, u) + r.uniform(-1.2, 1.2); y = L(y0, y1, u) + r.uniform(-1.2, 1.2)
+        if any(a < x < b and c < y < d for a, b, c, d in avoid): continue
+        tree(x, y, r.uniform(smin, smax), r.choice(['#3e6a3a', '#356334', '#477448', '#2f5c30']))
+
+_BGV = [0]
+def bg_visitor(x, y, face, seed, phone=0.0):
+    """a static background visitor, posed once at build (distant zoo crowd dressing)"""
+    _BGV[0] += 1
+    P = visitor('bgv%d' % _BGV[0], seed)
+    P.pose(0.0, x, y, face, mode='idle', z=0.0, phone=phone)
+    return P
+
+def map_board(x, y):
+    box('mapbd', (2.4, 0.12, 1.5), (x, y, 1.35), '#14532d')
+    plane_img('map', 2.3, 1.4, (x, y - 0.08, 1.38), (math.pi / 2, 0, math.pi), 'h_map.png')
+    for sx in (-1, 1): cyl('mappost', 0.05, 0.7, (x + sx * 0.9, y, 0.35), '#3a3a3e', verts=8)
+
+def bench_e(x, y):
+    """a bench facing +x (seat runs along y)"""
+    box('bench', (0.5, 1.9, 0.08), (x, y, 0.48), '#7a5434'); box('benchb', (0.08, 1.9, 0.5), (x - 0.24, y, 0.75), '#7a5434')
+    for sy in (-1, 1): box('benchleg', (0.4, 0.08, 0.45), (x, y + sy * 0.8, 0.22), '#3a3a3e')
+
+def bench_w(x, y):
+    """a bench facing -x (seat runs along y)"""
+    box('bench', (0.5, 1.9, 0.08), (x, y, 0.48), '#7a5434'); box('benchb', (0.08, 1.9, 0.5), (x + 0.24, y, 0.75), '#7a5434')
+    for sy in (-1, 1): box('benchleg', (0.4, 0.08, 0.45), (x, y + sy * 0.8, 0.22), '#3a3a3e')
+
+def litter_bin(x, y):
+    cyl('bin', 0.26, 0.68, (x, y, 0.34), '#3f5a3a', verts=10); cyl('binrim', 0.29, 0.07, (x, y, 0.7), '#2f4630', verts=10)
+
 # ------------------------------------------------------------------ the zoo (BED set, x offset 0)
 def zoo_grounds():
     # ground: plaza + path + terrace (concrete) and grass margins
@@ -179,7 +268,113 @@ def zoo_grounds():
     # the little zoo train: track strip across the plaza back
     box('trackbed', (64, 1.6, 0.06), (0, -12.5, 0.03), '#8a7a66')
     for sx in (-0.5, 0.5): box('rail', (64, 0.08, 0.05), (0, -12.5 + sx, 0.09), '#5a5a5e')
+    zoo_backdrop(); zoo_paths(); zoo_crowd()
     horizon(0, 0, mood='day', flat_r=55.0, seed=7)
+
+def zoo_backdrop():
+    """pass 2: grass aprons out to the horizon ring, then a full zoo perimeter —
+    tree lines, pavilions, a sign tower north and the entrance pavilion south"""
+    # aprons (tops at z=-0.03, tucked just under the set grounds and the hz_near ring)
+    box('apronN', (72, 19.2, 0.2), (0, 44.4, -0.13), '#67914c', img='nat_grass.png', tile=3.0)
+    box('apronS', (72, 23.2, 0.2), (0, -42.4, -0.13), '#67914c', img='nat_grass.png', tile=3.0)
+    box('apronW', (30.2, 64.8, 0.2), (-38.9, 2.4, -0.13), '#67914c', img='nat_grass.png', tile=3.0)
+    box('apronE', (30.2, 64.8, 0.2), (38.9, 2.4, -0.13), '#67914c', img='nat_grass.png', tile=3.0)
+    # pavilions: two north (behind the gorilla wall), entrance south, one east, one west
+    pavilion(-14, 46, 11, 7, 5.2, wall='#e6ddca', roof='#7a4a26', rot=0.0)
+    pavilion(16, 49, 13, 8, 6.0, wall='#dccdb2', roof='#5f4630', rot=0.0)
+    pavilion(0, -45, 18, 7, 5.5, wall='#e6ddca', roof='#7a4a26', rot=math.pi)
+    plane_img('entsign', 9.0, 2.2, (0, -41.35, 4.6), (math.pi / 2, 0, 0), 'h_sign.png')
+    pavilion(40, 28, 12, 7, 5.6, wall='#e6ddca', roof='#7a4a26', rot=-math.pi / 2)
+    pavilion(-42, 12, 12, 7, 5.6, wall='#dccdb2', roof='#5f4630', rot=math.pi / 2)
+    # the tall sign tower behind the gorilla wall, dead centre
+    sign_tower(0, 46, 13.0)
+    # dense tree lines closing every horizon
+    tree_row(-33, 43, 33, 43, 16, 41, avoid=[(-21, -7, 41, 51), (8, 24, 43.5, 54.5)])
+    tree_row(-24, 50.5, 24, 50.5, 11, 42, smin=1.5, smax=2.1, avoid=[(-21, -7, 41, 51), (8, 24, 43.5, 54.5)])
+    tree_row(-30, -50, 30, -50, 13, 43, avoid=[(-10.5, 10.5, -52, -40)])
+    tree_row(-46, -16, -46, 30, 9, 44)
+    tree_row(50, -14, 50, 28, 8, 45)
+    tree_row(-30, -38, -14, -38, 4, 46, smin=1.0, smax=1.5)
+    tree_row(14, -38, 30, -38, 4, 47, smin=1.0, smax=1.5)
+    # service road behind the gorilla wall (the keeper building sits on it, in gorilla_world)
+    box('svroad', (46, 3.4, 0.15), (0, 38.6, -0.095), '#9a958c', img='nat_cobble.png', tile=4.0)
+
+def zoo_paths():
+    """pass 2: branching path network, the east neighbour exhibit, kiosk, boards, banners"""
+    # east branch off the main path + the viewing strip along the neighbour exhibit
+    box('pathE', (26, 5, 0.2), (28, -5, -0.1), '#d8d2c2', img='nat_cobble.png', tile=3.0)
+    box('pathEv', (4, 26, 0.2), (25.5, 9, -0.1), '#d8d2c2', img='nat_cobble.png', tile=3.0)
+    # west connector + the elephant viewing strip
+    box('pathW', (7, 4.5, 0.2), (-17.5, -12, -0.1), '#d8d2c2', img='nat_cobble.png', tile=3.0)
+    box('pathWv', (3.8, 24, 0.2), (-22.3, -8, -0.1), '#d8d2c2', img='nat_cobble.png', tile=3.0)
+    # south path: plaza to the entrance pavilion
+    box('pathS', (8, 16, 0.2), (0, -39, -0.1), '#d8d2c2', img='nat_cobble.png', tile=3.0)
+    # the neighbour exhibit east: post-and-rail fence, shelter, rocks, trees, trough
+    for k in range(9):
+        y = -2 + k * 3.25
+        box('efpost', (0.14, 0.14, 1.15), (28, y, 0.57), '#6a5a48'); box('efpost', (0.14, 0.14, 1.15), (48, y, 0.57), '#6a5a48')
+    for k in range(7):
+        x = 28 + k * 3.33
+        box('efpost', (0.14, 0.14, 1.15), (x, -2, 0.57), '#6a5a48'); box('efpost', (0.14, 0.14, 1.15), (x, 24, 0.57), '#6a5a48')
+    for z in (0.55, 1.05):
+        box('efrail', (0.09, 26.5, 0.09), (28, 11, z), '#7a6a52'); box('efrail', (0.09, 26.5, 0.09), (48, 11, z), '#7a6a52')
+        box('efrail', (20.5, 0.09, 0.09), (38, -2, z), '#7a6a52'); box('efrail', (20.5, 0.09, 0.09), (38, 24, z), '#7a6a52')
+    box('efshelter', (6, 4, 3.0), (42, 18, 1.5), '#6a5a48')
+    box('efshelroof', (6.6, 4.6, 0.25), (42, 18, 3.1), '#5a3c24')
+    box('eftrough', (1.8, 0.7, 0.5), (31, 16, 0.25), '#5a6a72')
+    for (x, y, s) in [(36, 14, 1.1), (44, 3, 0.9)]:
+        sphere('efrock', (s, s * 0.85, s * 0.7), (x, y, 0.3), '#8a867e', img='nat_rock.png', tile=1.5, static=True, seg=8, ring=6)
+    for (x, y, s) in [(38, 6, 1.3), (33, 20, 1.15), (45, 10, 1.25)]:
+        tree(x, y, s)
+    # exhibit sign at the viewing path
+    box('efsignbd', (0.1, 2.2, 1.5), (27.0, 2, 1.3), '#14532d')
+    plane_img('efsign', 2.1, 1.4, (26.93, 2, 1.32), (math.pi / 2, 0, math.pi / 2), 'h_info.png')
+    for sy in (-1, 1): cyl('efsignpost', 0.05, 0.55, (27.0, 2 + sy * 0.85, 0.27), '#3a3a3e', verts=8)
+    # elephant-yard dressing west: two trees inside the fence + a hay pile
+    tree(-36, -14, 1.2); tree(-27, 0.5, 1.05)
+    sphere('hay', (1.1, 1.1, 0.55), (-28, -7, 0.3), '#c8b060', seg=9, ring=6)
+    # food kiosk on its own pad, east junction (counter, canopy, sign, crates)
+    box('kioskpad', (10, 5, 0.2), (19.5, -9.8, -0.1), '#d8d2c2', img='nat_cobble.png', tile=3.0)
+    box('kiosk', (3.6, 1.2, 1.05), (19.5, -10.2, 0.52), '#a8522e')
+    box('kioskback', (3.6, 0.5, 1.9), (19.5, -10.95, 0.95), '#8a3a2a')
+    for dx in (-1.9, 1.9):
+        for dy in (-0.95, 0.95):
+            cyl('kioskpost', 0.05, 2.3, (19.5 + dx, -10.2 + dy, 1.15), '#5a4632', verts=8)
+    box('kioskroof', (4.4, 2.4, 0.12), (19.5, -10.2, 2.36), '#c99a2e')
+    box('kiosksign', (3.4, 0.06, 0.6), (19.5, -9.14, 1.95), '#14532d')
+    plane_img('kiosksignf', 3.3, 0.55, (19.5, -9.18, 1.95), (math.pi / 2, 0, math.pi), 'h_sign.png')
+    box('crate', (0.55, 0.55, 0.55), (17.3, -10.6, 0.27), '#b08a54')
+    box('crate', (0.5, 0.5, 0.5), (17.35, -10.55, 0.8), '#a37c46')
+    # wayfinding boards at the south and west junctions
+    map_board(1.8, -32.8); map_board(-15.8, -8.5)
+    # bench + bin clusters on the new paths
+    bench_e(24.0, 6); litter_bin(24.2, 8.6)
+    bench_e(24.0, 17); litter_bin(24.2, 19.6)
+    bench_w(-21.2, -6); litter_bin(-21.0, -3.4)
+    # banner poles flanking the terrace approach + the plaza
+    banner_pole(14.8, -4.6, '#a31621'); banner_pole(-14.8, -4.6, '#14532d')
+    banner_pole(18.5, -19, '#c99a2e'); banner_pole(-18.5, -19, '#a31621')
+    # extra lamp posts on the new paths
+    lamp_post(16.8, -9.0); lamp_post(25.3, 20.5); lamp_post(-22.3, -16.5); lamp_post(3.5, -33)
+
+def zoo_crowd():
+    """pass 2: static visitors spread over plaza + paths (rail action zone untouched)"""
+    # browsing pairs at the gift shop and cafe fronts
+    bg_visitor(-5.6, -18.2, yaw_to(-1, 0.3), 901); bg_visitor(-5.2, -19.7, yaw_to(-1, -0.2), 908)
+    bg_visitor(11.0, -23.6, yaw_to(-0.3, -1), 915); bg_visitor(12.3, -23.9, yaw_to(0.2, -1), 922, phone=0.6)
+    # a standing group mid-plaza, watching the train line
+    bg_visitor(-8.6, -20.5, yaw_to(0.4, 1), 929); bg_visitor(-7.4, -21.3, yaw_to(-0.2, 1), 936); bg_visitor(-9.7, -21.6, yaw_to(0.1, 1), 943)
+    # east branch: a pair heading for the neighbour exhibit
+    bg_visitor(17.2, -4.6, math.pi, 950); bg_visitor(18.2, -5.6, math.pi, 957, phone=0.7)
+    # the kiosk family
+    bg_visitor(18.2, -8.6, yaw_to(0.2, -1), 964); bg_visitor(19.7, -8.5, yaw_to(-0.2, -1), 971); bg_visitor(19.0, -8.9, yaw_to(0, -1), 978)
+    # east viewing path: two watchers at the neighbour fence
+    bg_visitor(25.3, 6.2, yaw_to(1, 0), 985); bg_visitor(25.6, 12.5, yaw_to(1, 0.2), 992, phone=0.6)
+    # west side: elephant watchers on the viewing strip + one at the junction
+    bg_visitor(-22.3, -2.0, yaw_to(-1, 0.1), 999); bg_visitor(-22.6, 3.5, yaw_to(-1, -0.2), 1006)
+    bg_visitor(-21.5, -15.5, yaw_to(-1, 0.4), 1013)
+    # south entrance path: arrivals walking in
+    bg_visitor(1.8, -36, math.pi, 1020); bg_visitor(-1.6, -41, math.pi, 1027)
 
 def train_group():
     g = empty('train')
@@ -202,6 +397,11 @@ def gorilla_world():
     box('railwood', (33, 0.14, 0.09), (0, RAIL_Y, 0.84), '#7a5a38')
     box('railwood2', (33, 0.1, 0.07), (0, RAIL_Y, 0.5), '#6a4e30')
     for z in (0.48, 0.63): box('cable', (33, 0.02, 0.02), (0, RAIL_Y, z), '#3a3a3e')
+    # pass 2: glass viewing panels in the side sections of the rail (centre stays open
+    # rail where the action is), dark sills below; panes sit just inside the cable line
+    for gx in (-15, -13, -11, -9, -7, 7, 9, 11, 13, 15):
+        glass_box('pane%d' % gx, (1.88, 0.04, 0.8), (gx, RAIL_Y + 0.06, 0.47))
+    for sx in (-1, 1): box('glasssill', (9.7, 0.09, 0.07), (sx * 11, RAIL_Y, 0.05), '#2e3134')
     # bush strip (dense planting between rail and the drop)
     r = random.Random(31)
     for k in range(46):
@@ -220,6 +420,17 @@ def gorilla_world():
     box('yardwallE', (1.2, 27, 5.0), (19.5, 20.75, YARD_Z + 2.5), '#aca294', img='nat_rock.png', tile=4.0)
     box('shelter', (7, 3, 4.4), (-11, 32.5, YARD_Z + 2.2), '#6a5a48')
     box('shelterdoor', (2.2, 0.15, 3.0), (-11, 30.9, YARD_Z + 1.5), '#14161a')
+    # pass 2: keeper/service building — a facade block against the yard side of the rear
+    # wall (door, window, roof slab, sign) and the building mass behind the wall, its top
+    # and roof reading over the wall from the visitor side
+    box('keepfac', (7, 1.5, 3.4), (13.5, 33.55, YARD_Z + 1.7), '#ddd2ba', img='nat_lime.png', tile=2.0)
+    box('keepdoor', (1.1, 0.1, 2.2), (11.5, 32.75, YARD_Z + 1.1), '#3a3230')
+    box('keepwin', (1.4, 0.08, 1.0), (15.3, 32.76, YARD_Z + 2.0), '#2a3644')
+    box('keeproof', (7.6, 2.0, 0.18), (13.5, 33.5, YARD_Z + 3.5), '#6a5138')
+    plane_img('keepsign', 1.8, 0.5, (11.5, 32.68, YARD_Z + 2.6), (math.pi / 2, 0, math.pi), 'h_sign.png')
+    box('keepmass', (13, 5.5, 6.8), (3, 38.5, 3.4), '#cfc4ae', img='nat_lime.png', tile=3.0)
+    box('keepmassroof', (13.8, 6.3, 0.35), (3, 38.5, 6.95), '#5a3c24')
+    cyl('keepvent', 0.22, 1.1, (0.5, 39.5, 7.6), '#8a8a84', verts=10)
     cyl('log', 0.42, 6.5, (-4, 16, YARD_Z + 0.42), '#6a4a2e', rot=(0, math.pi / 2, 0.3), verts=10)
     for (x, y, s) in [(-14, 24, 1.4), (13, 26, 1.5), (4, 29, 1.2), (-6, 31, 1.1), (-16.5, 17, 1.25), (16.8, 23, 1.2)]:
         cyl('ytree', 0.16 * s, 2.4 * s, (x, y, YARD_Z + 1.2 * s), '#5a4030', verts=8)
