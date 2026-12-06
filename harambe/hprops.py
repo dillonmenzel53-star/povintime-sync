@@ -128,13 +128,19 @@ def tree(x, y, s=1.0, col='#3e6a3a'):
     sphere('canopy', (1.5 * s, 1.5 * s, 1.3 * s), (x, y, 2.9 * s), col, seg=10, ring=7)
     sphere('canopy2', (1.0 * s, 1.0 * s, 0.9 * s), (x + 0.8 * s, y + 0.3 * s, 2.3 * s), col, seg=9, ring=6)
 
+def barrel(x, y, z, col='#8a3a2a'):
+    """enrichment barrel standing on a floor at height z"""
+    cyl('barrel', 0.32, 0.9, (x, y, z + 0.45), col, verts=12)
+    cyl('barband', 0.335, 0.07, (x, y, z + 0.18), '#3a3a3e', verts=12)
+    cyl('barband', 0.335, 0.07, (x, y, z + 0.72), '#3a3a3e', verts=12)
+
 # ------------------------------------------------------------------ the zoo (BED set, x offset 0)
 def zoo_grounds():
     # ground: plaza + path + terrace (concrete) and grass margins
-    box('plaza', (44, 17, 0.2), (0, -22.5, -0.1), '#ffffff', img='nat_cobble.png', tile=3.0)
-    box('path', (30, 12.5, 0.2), (0, -8, -0.1), '#ffffff', img='nat_cobble.png', tile=3.0)
-    box('grassW', (8, 46, 0.18), (-20, -6, -0.11), '#ffffff', img='nat_grass.png', tile=3.0)
-    box('grassE', (8, 46, 0.18), (20, -6, -0.11), '#ffffff', img='nat_grass.png', tile=3.0)
+    box('plaza', (44, 17, 0.2), (0, -22.5, -0.1), '#d8d2c2', img='nat_cobble.png', tile=3.0)
+    box('path', (30, 12.5, 0.2), (0, -8, -0.1), '#d8d2c2', img='nat_cobble.png', tile=3.0)
+    box('grassW', (8, 46, 0.18), (-20, -6, -0.11), '#67914c', img='nat_grass.png', tile=3.0)
+    box('grassE', (8, 46, 0.18), (20, -6, -0.11), '#67914c', img='nat_grass.png', tile=3.0)
     # entrance arch + sign
     for sx in (-1, 1): box('archpost', (0.5, 0.5, 5.4), (sx * 5.5, -27, 2.7), '#5a4030')
     box('archtop', (11.5, 0.6, 0.7), (0, -27, 5.2), '#5a4030')
@@ -153,12 +159,23 @@ def zoo_grounds():
         for sx in (-1, 1): box('benchleg', (0.08, 0.4, 0.45), (x + sx * 0.8, y, 0.22), '#3a3a3e')
     for (x, y) in [(-9, -16), (9, -16), (-11, -7), (11, -7), (-13, -24), (13, -24)]:
         cyl('lamp', 0.06, 3.4, (x, y, 1.7), '#2a2e33', verts=8); sphere('lampgl', (0.14, 0.14, 0.14), (x, y, 3.5), '#fff2c0', emit=1.6, seg=8, ring=6)
-    for (x, y, s) in [(-17, -12, 1.2), (17, -13, 1.1), (-18, 2, 1.3), (18, 0, 1.0), (-16, -25, 0.9), (16, -26, 1.15), (-19, -19, 1.0), (19, -20, 0.95)]:
+    for (x, y, s) in [(-17, -12, 1.2), (17, -13, 1.1), (-18, 2, 1.3), (18, 0, 1.0), (-16, -25, 0.9), (16, -26, 1.15), (-19, -19, 1.0), (19, -20, 0.95),
+                      (-17.5, -22, 1.05), (18.5, -9, 0.9)]:
         tree(x, y, s)
+    # two more benches on the terrace approach + litter bins by the map board
+    for (x, y) in [(-12, -5.5), (12, -5.5)]:
+        box('bench', (1.9, 0.5, 0.08), (x, y, 0.48), '#7a5434'); box('benchb', (1.9, 0.08, 0.5), (x, y + 0.24, 0.75), '#7a5434')
+        for sx in (-1, 1): box('benchleg', (0.08, 0.4, 0.45), (x + sx * 0.8, y, 0.22), '#3a3a3e')
+    for (x, y) in [(-6, -13.6), (8.5, -13.6)]:
+        cyl('bin', 0.26, 0.68, (x, y, 0.34), '#3f5a3a', verts=10); cyl('binrim', 0.29, 0.07, (x, y, 0.7), '#2f4630', verts=10)
+    # Gorilla World sign at the west end of the rail, facing the path
+    for sx in (-1, 1): cyl('signpost', 0.05, 1.9, (-15.2 + sx * 1.4, -2.7, 0.95), '#5a4632', verts=8)
+    box('signbd', (3.4, 0.08, 0.85), (-15.2, -2.7, 1.55), '#14532d')
+    plane_img('gw_sign', 3.3, 0.82, (-15.2, -2.76, 1.55), (math.pi / 2, 0, math.pi), 'h_sign.png')
     # elephant yard hint, far west behind a fence
     box('elefence', (0.15, 20, 1.1), (-24.5, -8, 0.55), '#6a5a48')
     for k in range(6): box('elepost', (0.18, 0.18, 1.2), (-24.5, -17 + k * 3.6, 0.6), '#5a4a3a')
-    box('eleground', (14, 22, 0.18), (-32, -8, -0.1), '#c8b088')
+    box('eleground', (14, 22, 0.18), (-32, -8, -0.1), '#b89a6e', img='nat_mud.png', tile=3.0)
     # the little zoo train: track strip across the plaza back
     box('trackbed', (64, 1.6, 0.06), (0, -12.5, 0.03), '#8a7a66')
     for sx in (-0.5, 0.5): box('rail', (64, 0.08, 0.05), (0, -12.5 + sx, 0.09), '#5a5a5e')
@@ -192,23 +209,62 @@ def gorilla_world():
         if abs(x - 0.25) < 1.05: continue   # the gap in the planting a small boy can slip through
         sphere('bush', (s, s * 0.8, s * 0.75), (x, y, 0.35), '#2f5a2a' if k % 3 else '#38662f', seg=8, ring=6)
     # moat: stone walls + shallow water over a concrete floor
-    box('moatfloor', (36, 7.4, 0.2), (0, 4.0, MOAT_Z - 0.1), '#8a8a84')
-    box('moatwallN', (36, 0.5, 4.4), (0, 0.35, -2.1), '#ffffff', img='nat_rock.png', tile=3.0)
-    box('moatwallS', (36, 0.5, 1.2), (0, 7.65, MOAT_Z + 0.6), '#ffffff', img='nat_rock.png', tile=3.0)
-    box('water', (36, 7.0, 0.06), (0, 4.0, WATER_Z), '#2a5a6a', flat=True)
+    box('moatfloor', (36, 7.4, 0.2), (0, 4.0, MOAT_Z - 0.1), '#8f8b82', img='nat_stone.png', tile=3.0)
+    box('moatwallN', (36, 0.5, 4.4), (0, 0.35, -2.1), '#b5aca0', img='nat_rock.png', tile=3.0)
+    box('moatwallS', (36, 0.5, 1.2), (0, 7.65, MOAT_Z + 0.6), '#b5aca0', img='nat_rock.png', tile=3.0)
+    box('water', (36, 7.0, 0.06), (0, 4.0, WATER_Z), '#9fc4cc', img='l_water.png', tile=2.0, flat=True)
     # yard: grass, rocks, big log, trees, shelter at the back
-    box('yard', (40, 27, 0.2), (0, 20.75, YARD_Z - 0.1), '#ffffff', img='nat_grass.png', tile=3.0)
-    box('rockwall', (42, 1.2, 8.5), (0, 34.5, YARD_Z + 4.25), '#ffffff', img='nat_rock.png', tile=4.0)
-    box('yardwallW', (1.2, 27, 5.0), (-19.5, 20.75, YARD_Z + 2.5), '#ffffff', img='nat_rock.png', tile=4.0)
-    box('yardwallE', (1.2, 27, 5.0), (19.5, 20.75, YARD_Z + 2.5), '#ffffff', img='nat_rock.png', tile=4.0)
+    box('yard', (40, 27, 0.2), (0, 20.75, YARD_Z - 0.1), '#6f9450', img='nat_grass.png', tile=2.2)
+    box('rockwall', (42, 1.2, 8.5), (0, 34.5, YARD_Z + 4.25), '#aca294', img='nat_rock.png', tile=4.0)
+    box('yardwallW', (1.2, 27, 5.0), (-19.5, 20.75, YARD_Z + 2.5), '#aca294', img='nat_rock.png', tile=4.0)
+    box('yardwallE', (1.2, 27, 5.0), (19.5, 20.75, YARD_Z + 2.5), '#aca294', img='nat_rock.png', tile=4.0)
     box('shelter', (7, 3, 4.4), (-11, 32.5, YARD_Z + 2.2), '#6a5a48')
     box('shelterdoor', (2.2, 0.15, 3.0), (-11, 30.9, YARD_Z + 1.5), '#14161a')
     cyl('log', 0.42, 6.5, (-4, 16, YARD_Z + 0.42), '#6a4a2e', rot=(0, math.pi / 2, 0.3), verts=10)
-    for (x, y, s) in [(-14, 24, 1.4), (13, 26, 1.5), (4, 29, 1.2), (-6, 31, 1.1)]:
+    for (x, y, s) in [(-14, 24, 1.4), (13, 26, 1.5), (4, 29, 1.2), (-6, 31, 1.1), (-16.5, 17, 1.25), (16.8, 23, 1.2)]:
         cyl('ytree', 0.16 * s, 2.4 * s, (x, y, YARD_Z + 1.2 * s), '#5a4030', verts=8)
         sphere('ycan', (1.6 * s, 1.6 * s, 1.4 * s), (x, y, YARD_Z + 3.1 * s), '#33602e', seg=9, ring=6)
+        sphere('ycan2', (1.05 * s, 1.05 * s, 0.9 * s), (x + 0.95 * s, y + 0.35 * s, YARD_Z + 2.45 * s), '#2a5526', seg=8, ring=6)
     for k in range(9):
         x = -15 + k * 3.8; sphere('yrock', (r.uniform(0.5, 1.1), r.uniform(0.5, 1.0), r.uniform(0.4, 0.8)), (x, 9.5 + (k % 3), YARD_Z + 0.3), '#7a7a74', seg=8, ring=6)
+    # ---- enrichment dressing (2026-12-06): ground variation, climbing structure, props, planting
+    # worn dirt patches + the keepers' worn path from the shelter door into the yard
+    for (px, py, pw, pd) in [(-6, 12.5, 4.5, 3.0), (5.5, 15.5, 3.5, 2.5), (12, 16.5, 3.0, 2.4), (-15.5, 26, 3.2, 2.4), (8, 25.5, 3.4, 2.4)]:
+        box('dirt', (pw, pd, 0.03), (px, py, YARD_Z + 0.015), '#977950', img='nat_mud.png', tile=1.6)
+    box('wornpath', (2.0, 10.0, 0.03), (-7, 26, YARD_Z + 0.015), '#8f7350', rot=(0, 0, 0.727), img='nat_mud.png', tile=1.8)
+    # climbing structure mid-yard: four posts, a platform, two beams and a hanging rope
+    for dx in (-0.85, 0.85):
+        for dy in (-0.85, 0.85):
+            cyl('climbpost', 0.09, 2.6, (0.5 + dx, 13.5 + dy, YARD_Z + 1.3), '#8a6a48', img='nat_wood.png', tile=1.2, verts=10)
+    box('climbplat', (2.0, 2.0, 0.12), (0.5, 13.5, YARD_Z + 1.55), '#a8845c', img='nat_wood.png', tile=1.2)
+    for dy in (-0.6, 0.6):
+        cyl('climbbeam', 0.07, 2.6, (0.5, 13.5 + dy, YARD_Z + 2.5), '#8a6a48', rot=(0, math.pi / 2, 0), img='nat_wood.png', tile=1.2, verts=10)
+    cyl('climbrope', 0.035, 1.8, (1.6, 13.5, YARD_Z + 1.55), '#c8b896', rot=(0.5, 0, 0.2), verts=8)
+    # extra logs, enrichment barrels and balls
+    cyl('log2', 0.38, 5.5, (-9, 14.5, YARD_Z + 0.38), '#6a4a2e', rot=(0, math.pi / 2, 0.9), img='nat_wood.png', tile=1.6, verts=10)
+    cyl('log3', 0.3, 2.2, (12.5, 15.5, YARD_Z + 0.3), '#5f422a', rot=(0, math.pi / 2, -0.4), img='nat_wood.png', tile=1.4, verts=10)
+    barrel(-13, 12, YARD_Z); barrel(15.5, 21, YARD_Z, col='#2a4a7a')
+    sphere('yball', (0.28, 0.28, 0.28), (-12.4, 12.9, YARD_Z + 0.28), '#c8102e', seg=12, ring=8)
+    sphere('yball', (0.24, 0.24, 0.24), (3.5, 11.3, YARD_Z + 0.24), '#e8c832', seg=12, ring=8)
+    # more rocks: a textured row along the moat wall and three big ones at the west end
+    for (x, y, s) in [(-11.5, 10.8, 0.8), (-4.2, 11.2, 0.6), (2.8, 10.6, 0.7), (13.5, 11.0, 0.85)]:
+        sphere('yrock2', (s, s * 0.85, s * 0.7), (x, y, YARD_Z + 0.28), '#8a867e', img='nat_rock.png', tile=1.5, static=True, seg=8, ring=6)
+    for (x, y, s) in [(-17.2, 14, 1.25), (-16.6, 22.5, 1.0), (-17.4, 29.5, 1.15)]:
+        sphere('yrock3', (s, s * 0.85, s * 0.72), (x, y, YARD_Z + 0.42), '#8a867e', img='nat_rock.png', tile=1.8, static=True, seg=9, ring=6)
+    # planting along the yard walls
+    for (x, y, s) in [(-18.2, 12, 1.0), (-18.2, 15.5, 0.85), (-18.2, 19, 1.15), (-18.2, 25.5, 0.95), (-18.2, 29, 1.1), (-18.2, 32.5, 0.9),
+                      (18.2, 13, 0.95), (18.2, 17, 1.1), (18.2, 20.5, 0.85), (18.2, 27, 1.05), (18.2, 31, 0.9),
+                      (-5, 32.9, 0.95), (-1.5, 32.9, 1.1), (2, 32.9, 0.9), (5.5, 32.9, 1.0), (9, 32.9, 0.85), (12.5, 32.9, 1.05), (16, 32.9, 0.9)]:
+        sphere('ybush', (s, s * 0.85, s * 0.8), (x, y, YARD_Z + 0.5), '#2f5a2a' if (int(x * 10 + y * 10) % 3) else '#38662f', seg=8, ring=6)
+    # grass tufts scattered over the yard floor
+    for (x, y) in [(-3, 10.8), (6.2, 12.2), (-11, 17.5), (14.5, 19.5), (-16, 24.5), (10, 28.5), (0, 30.5), (-7.5, 33), (17, 27), (-13.5, 10.5), (4.2, 22.8), (-1.5, 17.8)]:
+        sphere('tuft', (0.32, 0.32, 0.16), (x, y, YARD_Z + 0.1), '#4a7038', seg=7, ring=5)
+    # moat dressing: rocks breaking the waterline along both walls + a small cluster west
+    for (x, y, s) in [(-15, 6.9, 0.8), (-11.5, 6.9, 0.65), (13.5, 6.9, 0.75), (16.5, 6.9, 0.6),
+                      (-14, 1.05, 0.7), (12.5, 1.05, 0.6), (15.5, 1.05, 0.72)]:
+        sphere('mrock', (s, s * 0.75, s * 0.68), (x, y, MOAT_Z + 0.3), '#98928a', img='nat_rock.png', tile=1.4, static=True, seg=8, ring=6)
+    sphere('mrock', (0.75, 0.62, 0.55), (-9, 4.2, WATER_Z + 0.05), '#98928a', img='nat_rock.png', tile=1.4, static=True, seg=9, ring=6)
+    sphere('mrock', (0.45, 0.4, 0.35), (-10.3, 3.4, WATER_Z - 0.05), '#98928a', img='nat_rock.png', tile=1.2, static=True, seg=8, ring=5)
     # rock ramp x 6..10: yard (z -3.4) down to the moat floor (z -4.2), and the ladder at x=11
     # (ramp + ladder built by ramp_ladder(), called from the scene scripts)
     # info board at the rail + the pre-existing gorilla statue on the terrace (flowers arrive in Part 3)

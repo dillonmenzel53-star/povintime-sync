@@ -14,7 +14,7 @@ exec(open(os.path.join(_D, 'povworld.py')).read())
 exec(open(os.path.join(_D, 'hprops.py')).read())
 FISTCHK = ()
 zoo_grounds(); gorilla_world(); ramp_ladder()
-dome(0, 'ch_sky_day.png', 0.62)
+dome(0, 'ch_sky_day.png', 0.72)
 TRAIN = train_group()
 STATUE = bronze_gorilla('statue'); STATUE['root'].location = (14, -6, 1.1)
 # two elephants, far west behind their fence (static background)
@@ -32,17 +32,19 @@ SIB1 = kid('sib1', '#e8c832', h=0.74, skin='#d29a6c'); SIB2 = kid('sib2', '#2a6a
 KEEPER = keeper('keeper', female=True, skin='#b57a52', hair='#1a1410'); KEEPER.who = 'KEEPER'
 STRANGER = visitor('stranger', 77)
 WALKERS = [visitor('wk%d' % k, 100 + k * 7) for k in range(6)]
-RAILERS = [visitor('rl%d' % k, 300 + k * 11) for k in range(5)]
+RAILERS = [visitor('rl%d' % k, 300 + k * 11) for k in range(9)]
 HARAMBE = gorilla('harambe', silver=True, s=1.18)
 FEM1 = gorilla('fem1', silver=False, s=0.95); FEM2 = gorilla('fem2', silver=False, s=0.92)
 PLUSH = plush_gorilla('plush'); PLUSH.scale = (1, 1, 1)
 STROL = stroller('stroller')
+STROL2 = stroller('stroller2'); STROL2.location = (-13.8, -4.9, 0); STROL2.rotation_euler = (0, 0, 0.4)
 SPLASH = [sphere('splash%d' % k, (0.05, 0.05, 0.05), (0, 0, -999), '#cfe8f2', dyn=True, seg=7, ring=5) for k in range(14)]
-DYN = [TRAIN] + [PLUSH] + [STROL] + SPLASH + [HARAMBE['root'], FEM1['root'], FEM2['root'], STATUE['root']]
+DYN = [TRAIN] + [PLUSH] + [STROL] + [STROL2] + SPLASH + [HARAMBE['root'], FEM1['root'], FEM2['root'], STATUE['root']]
 post_build(DYN); finish_build()
 CHARS = [DAD, MILO, SIB1, SIB2, KEEPER, STRANGER] + WALKERS + RAILERS
 SETCHARS = {n: list(CHARS) for n, a, b in SHOTS}
-RAILSPOTS = [(-11, -3.3), (-8.5, -3.15), (-5.5, -3.35), (7.5, -3.2), (10.5, -3.4)]
+RAILSPOTS = [(-11, -3.3), (-8.5, -3.15), (-5.5, -3.35), (7.5, -3.2), (10.5, -3.4),
+             (-14, -3.25), (-2.5, -3.2), (4.5, -3.3), (13.8, -3.3)]
 WLANES = [[(0, -13, -25.5), (34, 13, -25.5), (68, -13, -25.5), (102, 13, -25.5)],
           [(0, 5.4, -24), (37, 5.4, -4.5), (74, 5.4, -24), (111, 5.4, -4.5)],
           [(0, -2.8, -5), (41, -2.8, -24), (82, -2.8, -5), (123, -2.8, -24)],
@@ -61,7 +63,7 @@ def animate(t):
     for k, P in enumerate(RAILERS):
         x, y = RAILSPOTS[k]
         P.pose(t, x + 0.15 * math.sin(t * 0.3 + k), y, math.pi + 0.2 * math.sin(t * 0.4 + k), mode='idle', z=0.0,
-               phone=0.7 if k == 1 else 0.0, look=0.3 * math.sin(t * 0.5 + k))
+               phone=0.7 if k in (1, 5, 7) else 0.0, look=0.3 * math.sin(t * 0.5 + k))
     # ---- gorillas in the yard
     if t < 30: hx, hy = -12 + t * 0.35, 19.0
     elif t < 46:

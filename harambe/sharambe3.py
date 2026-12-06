@@ -21,7 +21,7 @@ box('nightsky', (9, 0.1, 4.2), (KIT, 4.7, 2.0), '#2a3a55')
 sphere('moon', (0.35, 0.1, 0.35), (KIT - 2.0, 4.75, 2.9), '#e8ecf2', emit=1.2, seg=10, ring=7)
 BULL = nyc_set(LIV)
 horizon(LIV, 0, mood='day', flat_r=55.0, seed=11)
-dome(0, 'ch_sky_day.png', 0.62); dome(KIT, 'ch_sky_night2.png', 0.3); dome(LIV, 'ch_sky_day.png', 0.62)
+dome(0, 'ch_sky_day.png', 0.72); dome(KIT, 'ch_sky_night2.png', 0.3); dome(LIV, 'ch_sky_day.png', 0.72)
 STATUE = bronze_gorilla('statue'); 
 NYCST = bronze_gorilla('nycstatue')
 FEM1 = gorilla('fem1', silver=False, s=0.95); FEM2 = gorilla('fem2', silver=False, s=0.92)
