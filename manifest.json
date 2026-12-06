@@ -176,10 +176,10 @@
   "sviet1.py": "6a69fff1716e7e8e73728f3616a02b80",
   "RUN-HARAMBE-P1.bat": "05b99a4ef3dfeb63702a53c78309216b",
   "RUN-HARAMBE-P2P3.bat": "01928bef9f5d19c17d4a1fb20358ab32",
-  "harambe/sharambe1.py": "ebf9921459465891babd1c066e235c57",
-  "harambe/sharambe2.py": "8eeafd62f7193d74be50694e7f109f42",
-  "harambe/sharambe3.py": "46d70870c0d66ef7fa0e928071723d51",
-  "harambe/hprops.py": "44743973003de3d1d605be30aeeb0a3e",
+  "harambe/sharambe1.py": "97bf2d189d00188b9a0eb83a510211f9",
+  "harambe/sharambe2.py": "f830f977dcf3dcc71a9290c7ba388eca",
+  "harambe/sharambe3.py": "b23c0b076390df36bbf4c32ba41bae27",
+  "harambe/hprops.py": "836f16dad978c4491ccbde4bca505bf0",
   "harambe/chcore.py": "0dcb9451e9b17df86dc1730bf7dd2343",
   "harambe/pombase.py": "fb54fb587c86b74802b02320ec10f48b",
   "harambe/povworld.py": "5f99ea64c29526c840c98cc92950d66c",
@@ -349,10 +349,11 @@
   "harambe/tex/nat_rock.png.b64.001": "bf5c12168d4ba23c93737c5981aacec2",
   "harambe/tex/nat_rock.png.b64.002": "94d13e556d4e80d564869d2f4d7687ad",
   "harambe/tex/nat_wood.png.b64.001": "137339c22c51ad1293fd2147dd787893",
-  "harambe/tex/nat_wood.png.b64.002": "fe2b4290b633fc2382e7649974d6334d"
+  "harambe/tex/nat_wood.png.b64.002": "fe2b4290b633fc2382e7649974d6334d",
+  "RUN-HARAMBE-P1-STILLS.bat": "c464cdb9105d20c44cd01036079d09c9"
  },
  "run": {
-  "bat": "RUN-HARAMBE-P1.bat",
-  "id": "harambe-p1-render-2"
+  "bat": "RUN-HARAMBE-P1-STILLS.bat",
+  "id": "harambe-p1-stills-1"
  }
 }
