@@ -179,7 +179,7 @@
   "harambe/sharambe1.py": "97bf2d189d00188b9a0eb83a510211f9",
   "harambe/sharambe2.py": "f830f977dcf3dcc71a9290c7ba388eca",
   "harambe/sharambe3.py": "b23c0b076390df36bbf4c32ba41bae27",
-  "harambe/hprops.py": "836f16dad978c4491ccbde4bca505bf0",
+  "harambe/hprops.py": "bd918b4b62a6f858a11f9011fa863579",
   "harambe/chcore.py": "0dcb9451e9b17df86dc1730bf7dd2343",
   "harambe/pombase.py": "fb54fb587c86b74802b02320ec10f48b",
   "harambe/povworld.py": "5f99ea64c29526c840c98cc92950d66c",
@@ -354,6 +354,6 @@
  },
  "run": {
   "bat": "RUN-HARAMBE-P1-STILLS.bat",
-  "id": "harambe-p1-stills-1"
+  "id": "harambe-p1-stills-2"
  }
 }
