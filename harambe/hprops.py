@@ -1,0 +1,294 @@
+"""hprops.py — shared world for the Harambe episode (exec after chcore.py + povworld.py).
+Sets on the chcore SETX offsets: BED 0 = Cincinnati Zoo (Parts 1-2, Part 3 return beats),
+KIT 12000 = the family home (Part 3), LIV 36000 = Bowling Green, NYC (Part 3 news clip).
+Zoo layout (metres, public ground z=0): entrance plaza y -30..-14, path/terrace y -14..-2,
+rail at y=-2, bush strip y -2..0.5, moat y 0.5..7.5 (floor z=-4.2, water z=-3.85),
+yard floor z=-3.4 y 7.5..34, rock wall at y=34. Ramp x 6..10 (yard -> moat), ladder x=11.
+Background crowd is hand-built with mover()/pose() (modern 2016 clothes) — povworld's
+LIFE.npc wardrobe is period tunic/stola, wrong for a 2016 American zoo."""
+import random
+RAIL_Y = -2.0; MOAT_Z = -4.2; WATER_Z = -3.85; YARD_Z = -3.4
+TOPS = ['#c8102e', '#f4f4f2', '#1b2a4a', '#3a5f9a', '#2a2a2e', '#6a7a5a', '#c8b896', '#8a2a2a', '#4a6a8a', '#e0d8c8', '#5a4a6a', '#d88a3a', '#2a6a5a', '#e8e23a']
+LEGS = ['#2a3446', '#1e1e22', '#4a4a52', '#6a5a42', '#2a2a38', '#c8c0b0', '#3a4a3a']
+
+def visitor(name, seed):
+    r = random.Random(seed)
+    fem = r.random() < 0.45; kid = r.random() < 0.14
+    P = Person(name, skin=r.choice(SKINS[1:6]), top=r.choice(TOPS), legs=r.choice(LEGS), shoes='#3a2a1a',
+               hair=r.choice(HAIRS[:5]), hairstyle='bun' if fem else 'short', female=fem, kid=kid,
+               h=0.6 if kid else r.uniform(0.94, 1.03))
+    if r.random() < 0.4:   # baseball cap, 2016 zoo crowd
+        box(name + 'cap', (0.21, 0.24, 0.09), (0, 0.01, 0.17), r.choice(TOPS), P.head, bevel=0.03)
+        box(name + 'brim', (0.2, 0.14, 0.02), (0, -0.2, 0.13), r.choice(TOPS), P.head)
+    return P
+def dad(name='dad'):
+    P = Person(name, skin='#d29a6c', top='#3a6a8a', legs='#c8b896', shoes='#2a1e16', hair='#2a1b12', hairstyle='short')
+    box(name + 'cap', (0.21, 0.24, 0.09), (0, 0.01, 0.17), '#a31621', P.head, bevel=0.03)
+    box(name + 'brim', (0.2, 0.14, 0.02), (0, -0.2, 0.13), '#a31621', P.head)
+    return P
+def kid(name, top, h=0.6, skin='#e8b48a', hair='#3d2617'):
+    return Person(name, skin=skin, top=top, legs='#2a4a7a', shoes='#e8e8e8', hair=hair, hairstyle='short', kid=True, h=h)
+def keeper(name, female=False, skin='#e8b48a', hair='#3d2617'):
+    P = Person(name, skin=skin, top='#1d4a2a', legs='#8a7a5a', shoes='#2a2018', hair=hair,
+               hairstyle='bun' if female else 'short', female=female)
+    box(name + 'cap', (0.21, 0.24, 0.09), (0, 0.01, 0.17), '#1d4a2a', P.head, bevel=0.03)
+    box(name + 'radio', (0.07, 0.04, 0.16), (0.24, 0.05, 0.35), '#141414', P.torso)
+    return P
+def firefighter(name):
+    return Person(name, skin='#d29a6c', top='#1d1d1f', legs='#1d1d1f', hair='#1a1410', hairstyle='short', turnout=True, helmet=False)
+
+def set_sun(energy=3.4, az_south=0.35, el=0.62, col='#fff1dc'):
+    d = Vector((math.sin(az_south), -math.cos(az_south), 0)) * math.cos(el) + Vector((0, 0, math.sin(el)))
+    SUN.rotation_euler = d.to_track_quat('Z', 'Y').to_euler(); SUN.data.energy = energy; SUN.data.color = lin(col)
+
+def finish_build():
+    """shared post-build fixes (same pattern as lprops.finish_build): sky/haze casts no shadow, EEVEE speed settings"""
+    for _o in bpy.data.objects:
+        if _o.name.startswith(('dome', 'hz_', 'mtn')): _o.visible_shadow = False
+    if ENGINE == 'CYCLES':
+        _nt = OUTLINE.node_tree; _lp = _nt.nodes.new('ShaderNodeLightPath'); _mx = _nt.nodes.new('ShaderNodeMath'); _mx.operation = 'MAXIMUM'
+        _ms = [n for n in _nt.nodes if n.type == 'MIX_SHADER'][0]; _bf = [n for n in _nt.nodes if n.type == 'NEW_GEOMETRY'][0]
+        _nt.links.new(_bf.outputs['Backfacing'], _mx.inputs[0]); _nt.links.new(_lp.outputs['Is Shadow Ray'], _mx.inputs[1]); _nt.links.new(_mx.outputs[0], _ms.inputs[0])
+    if ENGINE == 'EEVEE':
+        try: S.eevee.use_raytracing = False
+        except Exception: pass
+        for k_, v_ in (('shadow_maximum_resolution', 0.003), ('use_shadow_jitter', False)):
+            try: setattr(SUN.data, k_, v_)
+            except Exception: pass
+        for k_, v_ in (('shadow_ray_count', 1), ('shadow_step_count', 4), ('use_shadows', True)):
+            try: setattr(S.eevee, k_, v_)
+            except Exception: pass
+
+# ------------------------------------------------------------------ the gorilla (built from pombase primitives — the pack has no animal rig for apes)
+def gorilla(name, silver=True, s=1.0, col='#2e2a26'):
+    g = empty(name)
+    body = empty(name + 'b', (0, 0, 0.62 * s), g)
+    sphere(name + 'torso', (0.44 * s, 0.58 * s, 0.5 * s), (0, 0, 0), col, body, seg=16, ring=10)
+    sphere(name + 'chest', (0.4 * s, 0.2 * s, 0.42 * s), (0, -0.42 * s, -0.05 * s), col, body, seg=12, ring=8)
+    if silver: sphere(name + 'saddle', (0.45 * s, 0.5 * s, 0.3 * s), (0, 0.08 * s, 0.24 * s), '#8f8f8a', body, seg=14, ring=8)
+    hd = empty(name + 'h', (0, -0.52 * s, 0.28 * s), body)
+    sphere(name + 'skull', (0.24 * s, 0.26 * s, 0.27 * s), (0, 0, 0), col, hd, seg=16, ring=10)
+    sphere(name + 'brow', (0.25 * s, 0.2 * s, 0.1 * s), (0, -0.08 * s, 0.1 * s), col, hd, seg=12, ring=6)
+    sphere(name + 'muzzle', (0.16 * s, 0.14 * s, 0.13 * s), (0, -0.16 * s, -0.1 * s), '#4a4038', hd, seg=12, ring=8)
+    for sx in (-1, 1):
+        sphere(name + 'eye', (0.032 * s, 0.02 * s, 0.036 * s), (sx * 0.09 * s, -0.2 * s, 0.05 * s), '#0c0a08', hd, seg=8, ring=5)
+        sphere(name + 'ear', (0.05 * s, 0.03 * s, 0.07 * s), (sx * 0.24 * s, 0, 0.02 * s), col, hd, seg=8, ring=5)
+    arms = []; legs = []
+    for sx in (-1, 1):
+        sh = empty(name + 'sh', (sx * 0.4 * s, -0.34 * s, 0.05 * s), body)
+        cyl(name + 'ua', 0.11 * s, 0.52 * s, (0, -0.1 * s, -0.24 * s), col, sh, rot=(0.5, 0, sx * 0.15), verts=10)
+        el = empty(name + 'el', (0, -0.2 * s, -0.48 * s), sh)
+        cyl(name + 'fa', 0.09 * s, 0.5 * s, (0, -0.06 * s, -0.22 * s), col, el, rot=(0.35, 0, 0), verts=10)
+        box(name + 'hand', (0.16 * s, 0.24 * s, 0.07 * s), (0, -0.14 * s, -0.46 * s), '#241f1b', el, bevel=0.02)
+        arms.append((sh, el))
+        hp = empty(name + 'hp', (sx * 0.3 * s, 0.42 * s, -0.05 * s), body)
+        cyl(name + 'th', 0.13 * s, 0.42 * s, (0, 0.04 * s, -0.2 * s), col, hp, rot=(-0.3, 0, 0), verts=10)
+        box(name + 'foot', (0.15 * s, 0.26 * s, 0.06 * s), (0, -0.05 * s, -0.44 * s), '#241f1b', hp, bevel=0.02)
+        legs.append(hp)
+    return dict(root=g, body=body, head=hd, arms=arms, legs=legs, s=s, name=name)
+def gorilla_pose(G, t, x, y, face, z=0.0, stand=0.0, stride=0.0, reach=0.0):
+    """stand 0 = knuckle-walk quadruped, 1 = upright. stride animates a slow heavy walk."""
+    s = G['s']; G['root'].location = (x, y, z); G['root'].rotation_euler = (0, 0, face)
+    ph = t * 2.4 + sum(ord(c) for c in G['name']) % 7
+    G['body'].location.z = (0.62 + 0.55 * stand) * s + abs(math.sin(ph)) * 0.03 * stride
+    G['body'].rotation_euler = (0.38 * (1 - stand), 0, 0)
+    for k, (sh, el) in enumerate(G['arms']):
+        a = math.sin(ph + k * math.pi) * 0.3 * stride
+        sh.rotation_euler = (a - 0.9 * stand, 0, 0)
+        el.rotation_euler = (-0.25 - 0.5 * stand - reach * 0.7, 0, 0)
+    for k, hp in enumerate(G['legs']):
+        hp.rotation_euler = (math.sin(ph + k * math.pi + 0.4) * 0.25 * stride + 0.15 * stand, 0, 0)
+    G['head'].rotation_euler = (-0.3 * (1 - stand) + 0.06 * math.sin(t * 0.6), 0, 0.12 * math.sin(t * 0.43))
+
+def plush_gorilla(name, s=1.0, col='#3a3a3e'):
+    g = empty(name)
+    sphere(name + 'b', (0.13 * s, 0.12 * s, 0.15 * s), (0, 0, 0.13 * s), col, g, seg=12, ring=8)
+    sphere(name + 'h', (0.1 * s, 0.1 * s, 0.1 * s), (0, -0.02 * s, 0.32 * s), col, g, seg=12, ring=8)
+    sphere(name + 'mz', (0.06 * s, 0.05 * s, 0.05 * s), (0, -0.1 * s, 0.28 * s), '#6a6058', g, seg=8, ring=6)
+    for sx in (-1, 1):
+        cyl(name + 'a', 0.035 * s, 0.2 * s, (sx * 0.15 * s, 0, 0.12 * s), col, g, rot=(0, 0, sx * 0.5), verts=8)
+        cyl(name + 'l', 0.04 * s, 0.14 * s, (sx * 0.08 * s, -0.02 * s, 0.03 * s), col, g, rot=(1.2, 0, 0), verts=8)
+    return g
+
+def stroller(name):
+    g = empty(name)
+    box(name + 'seat', (0.52, 0.7, 0.18), (0, 0, 0.55), '#7a2a3a', g, bevel=0.05)
+    box(name + 'canopy', (0.54, 0.4, 0.3), (0, 0.18, 0.82), '#96283c', g, bevel=0.08)
+    sphere(name + 'baby', (0.13, 0.16, 0.12), (0, -0.05, 0.68), '#e8b48a', g, seg=10, ring=6)
+    box(name + 'blanket', (0.4, 0.4, 0.08), (0, -0.02, 0.62), '#7ab3d9', g, bevel=0.03)
+    for sx in (-1, 1):
+        for sy in (-0.24, 0.24):
+            cyl(name + 'wh', 0.11, 0.04, (sx * 0.27, sy, 0.11), '#1a1a1a', g, rot=(0, math.pi / 2, 0), verts=12)
+        cyl(name + 'leg', 0.025, 0.5, (sx * 0.25, 0.1, 0.32), '#3a3a3e', g, rot=(0.4, 0, 0), verts=8)
+    box(name + 'handle', (0.5, 0.05, 0.05), (0, 0.42, 0.95), '#1a1a1a', g)
+    return g
+
+def tree(x, y, s=1.0, col='#3e6a3a'):
+    cyl('trunk', 0.14 * s, 2.2 * s, (x, y, 1.1 * s), '#5a4030', verts=8)
+    sphere('canopy', (1.5 * s, 1.5 * s, 1.3 * s), (x, y, 2.9 * s), col, seg=10, ring=7)
+    sphere('canopy2', (1.0 * s, 1.0 * s, 0.9 * s), (x + 0.8 * s, y + 0.3 * s, 2.3 * s), col, seg=9, ring=6)
+
+# ------------------------------------------------------------------ the zoo (BED set, x offset 0)
+def zoo_grounds():
+    # ground: plaza + path + terrace (concrete) and grass margins
+    box('plaza', (44, 17, 0.2), (0, -22.5, -0.1), '#ffffff', img='nat_cobble.png', tile=3.0)
+    box('path', (30, 12.5, 0.2), (0, -8, -0.1), '#ffffff', img='nat_cobble.png', tile=3.0)
+    box('grassW', (8, 46, 0.18), (-20, -6, -0.11), '#ffffff', img='nat_grass.png', tile=3.0)
+    box('grassE', (8, 46, 0.18), (20, -6, -0.11), '#ffffff', img='nat_grass.png', tile=3.0)
+    # entrance arch + sign
+    for sx in (-1, 1): box('archpost', (0.5, 0.5, 5.4), (sx * 5.5, -27, 2.7), '#5a4030')
+    box('archtop', (11.5, 0.6, 0.7), (0, -27, 5.2), '#5a4030')
+    plane_img('sign', 10.6, 2.4, (0, -27.35, 4.2), (math.pi / 2, 0, math.pi), 'h_sign.png')
+    # gift shop (west) + cafe block (east)
+    box('giftshop', (9, 7, 4.6), (-12.5, -19, 2.3), '#ffffff', img='h_gift.png', tile=9.0)
+    box('giftroof', (9.6, 7.6, 0.3), (-12.5, -19, 4.75), '#5a3c24')
+    box('cafe', (9, 7, 4.2), (12.5, -19, 2.1), '#e8dcc4', img='nat_lime.png', tile=3.0)
+    box('caferoof', (9.6, 7.6, 0.3), (12.5, -19, 4.35), '#7a4a26')
+    for k in range(3): box('cafeWin', (1.6, 0.06, 1.4), (10 + k * 2.5, -22.55, 1.6), '#2a3644')
+    # map board + benches + lamps + trees along the path
+    bx = box('mapbd', (2.4, 0.12, 1.5), (-4.5, -13.5, 1.35), '#14532d'); plane_img('map', 2.3, 1.4, (-4.5, -13.58, 1.38), (math.pi / 2, 0, math.pi), 'h_map.png')
+    for sx in (-1, 1): cyl('mappost', 0.05, 0.7, (-4.5 + sx * 0.9, -13.5, 0.35), '#3a3a3e', verts=8)
+    for (x, y) in [(-7, -10), (7, -10), (-7, -5), (7, -5)]:
+        box('bench', (1.9, 0.5, 0.08), (x, y, 0.48), '#7a5434'); box('benchb', (1.9, 0.08, 0.5), (x, y + 0.24, 0.75), '#7a5434')
+        for sx in (-1, 1): box('benchleg', (0.08, 0.4, 0.45), (x + sx * 0.8, y, 0.22), '#3a3a3e')
+    for (x, y) in [(-9, -16), (9, -16), (-11, -7), (11, -7), (-13, -24), (13, -24)]:
+        cyl('lamp', 0.06, 3.4, (x, y, 1.7), '#2a2e33', verts=8); sphere('lampgl', (0.14, 0.14, 0.14), (x, y, 3.5), '#fff2c0', emit=1.6, seg=8, ring=6)
+    for (x, y, s) in [(-17, -12, 1.2), (17, -13, 1.1), (-18, 2, 1.3), (18, 0, 1.0), (-16, -25, 0.9), (16, -26, 1.15), (-19, -19, 1.0), (19, -20, 0.95)]:
+        tree(x, y, s)
+    # elephant yard hint, far west behind a fence
+    box('elefence', (0.15, 20, 1.1), (-24.5, -8, 0.55), '#6a5a48')
+    for k in range(6): box('elepost', (0.18, 0.18, 1.2), (-24.5, -17 + k * 3.6, 0.6), '#5a4a3a')
+    box('eleground', (14, 22, 0.18), (-32, -8, -0.1), '#c8b088')
+    # the little zoo train: track strip across the plaza back
+    box('trackbed', (64, 1.6, 0.06), (0, -12.5, 0.03), '#8a7a66')
+    for sx in (-0.5, 0.5): box('rail', (64, 0.08, 0.05), (0, -12.5 + sx, 0.09), '#5a5a5e')
+    horizon(0, 0, mood='day', flat_r=55.0, seed=7)
+
+def train_group():
+    g = empty('train')
+    box('loco', (3.2, 1.5, 1.3), (0, 0, 0.85), '#a31621', g, bevel=0.08)
+    box('lococab', (1.2, 1.4, 0.9), (1.1, 0, 1.9), '#7a1018', g, bevel=0.05)
+    cyl('locochim', 0.16, 0.5, (-1.2, 0, 1.75), '#1a1a1a', g, verts=10)
+    for k in range(2):
+        box('tcar', (2.8, 1.4, 0.9), (3.6 + k * 3.2, 0, 0.65), ['#2a6a8a', '#c99a2e'][k], g, bevel=0.06)
+        box('tcan', (2.9, 1.5, 0.08), (3.6 + k * 3.2, 0, 1.14), '#f0e6d2', g)
+    for dx in (-1.2, 0.2, 2.6, 4.6, 5.8, 7.8):
+        cyl('twheel', 0.3, 0.1, (dx, -0.72, 0.3), '#1a1a1a', g, rot=(math.pi / 2, 0, 0), verts=10)
+        cyl('twheel', 0.3, 0.1, (dx, 0.72, 0.3), '#1a1a1a', g, rot=(math.pi / 2, 0, 0), verts=10)
+    return g
+
+def gorilla_world():
+    # terrace edge + the old (2016) barrier: wood top rail, posts, two cables (USDA: 32 in to top rail)
+    box('terrace', (36, 0.6, 0.25), (0, -1.7, -0.12), '#9a8a76')
+    for k in range(19):
+        x = -16 + k * 2.0; box('railpost', (0.09, 0.09, 0.82), (x, RAIL_Y, 0.41), '#5a4632')
+    box('railwood', (33, 0.14, 0.09), (0, RAIL_Y, 0.84), '#7a5a38')
+    box('railwood2', (33, 0.1, 0.07), (0, RAIL_Y, 0.5), '#6a4e30')
+    for z in (0.48, 0.63): box('cable', (33, 0.02, 0.02), (0, RAIL_Y, z), '#3a3a3e')
+    # bush strip (dense planting between rail and the drop)
+    r = random.Random(31)
+    for k in range(46):
+        x = -16 + k * 0.72 + r.uniform(-0.15, 0.15); y = r.uniform(-1.5, 0.2); s = r.uniform(0.5, 0.85)
+        if abs(x - 0.25) < 1.05: continue   # the gap in the planting a small boy can slip through
+        sphere('bush', (s, s * 0.8, s * 0.75), (x, y, 0.35), '#2f5a2a' if k % 3 else '#38662f', seg=8, ring=6)
+    # moat: stone walls + shallow water over a concrete floor
+    box('moatfloor', (36, 7.4, 0.2), (0, 4.0, MOAT_Z - 0.1), '#8a8a84')
+    box('moatwallN', (36, 0.5, 4.4), (0, 0.35, -2.1), '#ffffff', img='nat_rock.png', tile=3.0)
+    box('moatwallS', (36, 0.5, 1.2), (0, 7.65, MOAT_Z + 0.6), '#ffffff', img='nat_rock.png', tile=3.0)
+    box('water', (36, 7.0, 0.06), (0, 4.0, WATER_Z), '#2a5a6a', flat=True)
+    # yard: grass, rocks, big log, trees, shelter at the back
+    box('yard', (40, 27, 0.2), (0, 20.75, YARD_Z - 0.1), '#ffffff', img='nat_grass.png', tile=3.0)
+    box('rockwall', (42, 1.2, 8.5), (0, 34.5, YARD_Z + 4.25), '#ffffff', img='nat_rock.png', tile=4.0)
+    box('yardwallW', (1.2, 27, 5.0), (-19.5, 20.75, YARD_Z + 2.5), '#ffffff', img='nat_rock.png', tile=4.0)
+    box('yardwallE', (1.2, 27, 5.0), (19.5, 20.75, YARD_Z + 2.5), '#ffffff', img='nat_rock.png', tile=4.0)
+    box('shelter', (7, 3, 4.4), (-11, 32.5, YARD_Z + 2.2), '#6a5a48')
+    box('shelterdoor', (2.2, 0.15, 3.0), (-11, 30.9, YARD_Z + 1.5), '#14161a')
+    cyl('log', 0.42, 6.5, (-4, 16, YARD_Z + 0.42), '#6a4a2e', rot=(0, math.pi / 2, 0.3), verts=10)
+    for (x, y, s) in [(-14, 24, 1.4), (13, 26, 1.5), (4, 29, 1.2), (-6, 31, 1.1)]:
+        cyl('ytree', 0.16 * s, 2.4 * s, (x, y, YARD_Z + 1.2 * s), '#5a4030', verts=8)
+        sphere('ycan', (1.6 * s, 1.6 * s, 1.4 * s), (x, y, YARD_Z + 3.1 * s), '#33602e', seg=9, ring=6)
+    for k in range(9):
+        x = -15 + k * 3.8; sphere('yrock', (r.uniform(0.5, 1.1), r.uniform(0.5, 1.0), r.uniform(0.4, 0.8)), (x, 9.5 + (k % 3), YARD_Z + 0.3), '#7a7a74', seg=8, ring=6)
+    # rock ramp x 6..10: yard (z -3.4) down to the moat floor (z -4.2), and the ladder at x=11
+    # (ramp + ladder built by ramp_ladder(), called from the scene scripts)
+    # info board at the rail + the pre-existing gorilla statue on the terrace (flowers arrive in Part 3)
+    box('infobd', (2.6, 0.12, 1.7), (5.5, -2.9, 1.3), '#1d4a2a'); plane_img('info', 2.5, 1.6, (5.5, -2.98, 1.32), (math.pi / 2, 0, math.pi), 'h_info.png')
+    for sx in (-1, 1): cyl('infopost', 0.05, 0.5, (5.5 + sx * 1.0, -2.9, 0.25), '#3a3a3e', verts=8)
+    box('plinth', (1.3, 1.3, 1.1), (14, -6, 0.55), '#8a8a84')
+    return
+
+def ramp_ladder():
+    # stone steps from the yard down the moat's south wall, x 6..10
+    for k in range(4):
+        z = YARD_Z - 0.2 - k * 0.2
+        box('step', (4.2, 0.9, 0.22), (8, 7.9 - k * 0.55, z), '#8a8578')
+    box('rampfloor', (4.2, 2.6, 0.15), (8, 6.2, MOAT_Z + 0.35), '#8a8578')
+    # ladder: two rails + rungs, moat floor -> yard at x=11
+    for sx in (-0.3, 0.3):
+        cyl('ladrail', 0.035, 1.6, (11 + sx, 7.2, (MOAT_Z + YARD_Z) / 2 + 0.3), '#5a5a5e', rot=(0.5, 0, 0), verts=8)
+    for k in range(4):
+        cyl('rung', 0.025, 0.6, (11, 7.55 - k * 0.28, MOAT_Z + 0.45 + k * 0.3), '#5a5a5e', rot=(0, 0, math.pi / 2), verts=8)
+
+def new_barrier(y=RAIL_Y):
+    """Part 3: the June 2016 barrier — 42 in, solid wood beams top/bottom, knotted rope netting.
+    Built at y (the new line stands in front of the old rail)."""
+    box('newrailT', (33, 0.16, 0.12), (0, y, 1.07), '#7a5a38')
+    box('newrailB', (33, 0.16, 0.12), (0, y, 0.18), '#7a5a38')
+    for k in range(19):
+        x = -16 + k * 2.0; box('newpost', (0.1, 0.1, 1.07), (x, y, 0.53), '#5a4632')
+    for k in range(65):
+        x = -16 + k * 0.5
+        cyl('netv', 0.016, 0.85, (x, y, 0.62), '#c8b896', verts=6)
+    for z in (0.4, 0.62, 0.84):
+        cyl('neth', 0.016, 33, (0, y, z), '#c8b896', rot=(0, 0, math.pi / 2), verts=6)
+
+def bronze_gorilla(name, s=1.15):
+    """the pre-existing gorilla statue (terrace plinth) — bronze, standing."""
+    G = gorilla(name, silver=False, s=s, col='#6a5136')
+    return G
+
+# ------------------------------------------------------------------ home (KIT set) + NYC (LIV set)
+def home_set(cx):
+    yN = room_walls(cx, 0, 11, 8, 0, 3.1, 'nat_lime.png', win=(-1.5, 1.5, 1.1, 2.4), wall_col='#e6ddca', tile=2.0)
+    # couch + cushions facing the TV (TV on the south wall, camera side) — furniture people
+    # SIT on is static=False: a seated hip rests on the cushion by design (engine opt-out)
+    box('couch', (3.4, 1.1, 0.55), (cx - 0.5, 1.2, 0.28), '#5a6a7a', bevel=0.08, static=False)
+    box('couchback', (3.4, 0.3, 0.75), (cx - 0.5, 1.72, 0.62), '#52626f', bevel=0.08, static=False)
+    for sx in (-1, 1): box('couarm', (0.3, 1.1, 0.35), (cx - 0.5 + sx * 1.62, 1.2, 0.75), '#52626f', bevel=0.06, static=False)
+    box('cush1', (0.7, 0.7, 0.14), (cx - 1.2, 1.15, 0.62), '#c99a2e', rot=(0.2, 0, 0.1), bevel=0.05, static=False)
+    box('cush2', (0.7, 0.7, 0.14), (cx + 0.25, 1.15, 0.62), '#a8352c', rot=(0.2, 0, -0.08), bevel=0.05, static=False)
+    box('rug', (4.4, 2.6, 0.03), (cx - 0.5, -0.6, 0.015), '#8a4a3a', static=False)
+    box('tvstand', (2.6, 0.5, 0.45), (cx - 0.5, -3.4, 0.22), '#4a3626', static=False)
+    box('tv', (2.3, 0.08, 1.3), (cx - 0.5, -3.42, 1.35), '#0c0e12')
+    plane_img('tvscreen', 2.16, 1.16, (cx - 0.5, -3.47, 1.35), (math.pi / 2, 0, 0), 'h_tvnews.png')
+    # kitchen hint east + a doorway west, family photos on the wall
+    box('counter', (2.6, 0.9, 0.9), (cx + 3.9, 2.8, 0.45), '#9a8a76'); box('countertop', (2.7, 1.0, 0.06), (cx + 3.9, 2.8, 0.93), '#e8e2d4')
+    for k in range(3): box('photo', (0.5, 0.04, 0.62), (cx - 3.4 + k * 0.75, -3.86, 1.9), ['#c8b896', '#a8c686', '#7ab3d9'][k])
+    lamp = point('homelamp', (cx - 0.5, 0.5, 2.5), '#ffd9a0', 260, radius=0.4)
+    return lamp
+
+def nyc_set(cx):
+    box('nycpave', (46, 30, 0.2), (cx, 0, -0.1), '#ffffff', img='nat_cobble.png', tile=3.0)
+    # skyline silhouettes
+    r = random.Random(4)
+    for k in range(12):
+        x = cx - 30 + k * 5.6; h = r.uniform(14, 30)
+        box('nycbld', (4.6, 3, h), (x, 17, h / 2), '#3a4250' if k % 2 else '#454e5e')
+    # the bull (dark bronze, head down)
+    g = empty('bull')
+    sphere('bullbody', (0.95, 1.7, 0.95), (0, 0, 1.35), '#5a4630', g, seg=14, ring=9)
+    hd = empty('bullh', (0, -1.8, 0.75), g)
+    sphere('bullhead', (0.5, 0.62, 0.5), (0, 0, 0), '#5a4630', hd, seg=12, ring=8)
+    for sx in (-1, 1):
+        cyl('horn', 0.05, 0.55, (sx * 0.5, 0.05, 0.3), '#8a7350', hd, rot=(0, 0, sx * 1.9), verts=8)
+        cyl('bullleg', 0.11, 1.0, (sx * 0.55, -1.1, -0.85), '#5a4630', g, verts=8)
+        cyl('bullleg2', 0.11, 1.0, (sx * 0.55, 1.1, -0.85), '#5a4630', g, verts=8)
+    cyl('bulltail', 0.04, 1.1, (0.2, 1.85, 1.3), '#5a4630', g, rot=(0.7, 0, 0.3), verts=8)
+    g.location = (cx - 4, 4, 0)
+    # bananas piled in front of the bull
+    for k in range(26):
+        a = r.uniform(0, 6.28); rr = r.uniform(0, 1.1)
+        cyl('banana', 0.035, 0.22, (cx - 4 + math.cos(a) * rr, 4 - 2.6 + math.sin(a) * rr * 0.5, 0.06 + 0.05 * (k % 3)), '#e8c832', rot=(1.2, 0, a), verts=6)
+    # statue plinth facing the bull
+    box('nycplinth', (1.6, 1.6, 0.5), (cx + 3.5, -1.5, 0.25), '#6a6a6e')
+    return g
