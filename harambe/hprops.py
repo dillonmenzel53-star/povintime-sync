@@ -176,7 +176,8 @@ def sign_tower(x, y, h=13.0):
     for sx in (-1, 1): cyl('twrpost', 0.16, h, (x + sx * 3.0, y, h / 2), '#5a4030', verts=10)
     box('twrbeam', (7.4, 0.5, 0.6), (x, y, h - 0.4), '#5a4030')
     box('twrbd', (7.6, 0.18, 2.9), (x, y, h - 2.2), '#14532d')
-    plane_img('twrsign', 7.4, 2.7, (x, y - 0.12, h - 2.2), (math.pi / 2, 0, math.pi), 'h_sign.png')
+    plane_img('twrsign', 7.4, 2.7, (x, y - 0.12, h - 2.2), (math.pi / 2, 0, 0), 'h_sign.png')
+    plane_img('twrsignN', 7.4, 2.7, (x, y + 0.12, h - 2.2), (math.pi / 2, 0, math.pi), 'h_sign.png')
     box('twrcap', (7.8, 0.7, 0.25), (x, y, h + 0.05), '#7a4a26')
 
 def banner_pole(x, y, col):
@@ -207,7 +208,7 @@ def bg_visitor(x, y, face, seed, phone=0.0):
 
 def map_board(x, y):
     box('mapbd', (2.4, 0.12, 1.5), (x, y, 1.35), '#14532d')
-    plane_img('map', 2.3, 1.4, (x, y - 0.08, 1.38), (math.pi / 2, 0, math.pi), 'h_map.png')
+    plane_img('map', 2.3, 1.4, (x, y - 0.08, 1.38), (math.pi / 2, 0, 0), 'h_map.png')
     for sx in (-1, 1): cyl('mappost', 0.05, 0.7, (x + sx * 0.9, y, 0.35), '#3a3a3e', verts=8)
 
 def bench_e(x, y):
@@ -233,7 +234,8 @@ def zoo_grounds():
     # entrance arch + sign
     for sx in (-1, 1): box('archpost', (0.5, 0.5, 5.4), (sx * 5.5, -27, 2.7), '#5a4030')
     box('archtop', (11.5, 0.6, 0.7), (0, -27, 5.2), '#5a4030')
-    plane_img('sign', 10.6, 2.4, (0, -27.35, 4.2), (math.pi / 2, 0, math.pi), 'h_sign.png')
+    plane_img('sign', 10.6, 2.4, (0, -27.35, 4.2), (math.pi / 2, 0, 0), 'h_sign.png')
+    plane_img('signN', 10.6, 2.4, (0, -26.65, 4.2), (math.pi / 2, 0, math.pi), 'h_sign.png')
     # gift shop (west) + cafe block (east)
     box('giftshop', (9, 7, 4.6), (-12.5, -19, 2.3), '#ffffff', img='h_gift.png', tile=9.0)
     box('giftroof', (9.6, 7.6, 0.3), (-12.5, -19, 4.75), '#5a3c24')
@@ -241,7 +243,7 @@ def zoo_grounds():
     box('caferoof', (9.6, 7.6, 0.3), (12.5, -19, 4.35), '#7a4a26')
     for k in range(3): box('cafeWin', (1.6, 0.06, 1.4), (10 + k * 2.5, -22.55, 1.6), '#2a3644')
     # map board + benches + lamps + trees along the path
-    bx = box('mapbd', (2.4, 0.12, 1.5), (-4.5, -13.5, 1.35), '#14532d'); plane_img('map', 2.3, 1.4, (-4.5, -13.58, 1.38), (math.pi / 2, 0, math.pi), 'h_map.png')
+    bx = box('mapbd', (2.4, 0.12, 1.5), (-4.5, -13.5, 1.35), '#14532d'); plane_img('map', 2.3, 1.4, (-4.5, -13.58, 1.38), (math.pi / 2, 0, 0), 'h_map.png')
     for sx in (-1, 1): cyl('mappost', 0.05, 0.7, (-4.5 + sx * 0.9, -13.5, 0.35), '#3a3a3e', verts=8)
     for (x, y) in [(-7, -10), (7, -10), (-7, -5), (7, -5)]:
         box('bench', (1.9, 0.5, 0.08), (x, y, 0.48), '#7a5434'); box('benchb', (1.9, 0.08, 0.5), (x, y + 0.24, 0.75), '#7a5434')
@@ -260,7 +262,7 @@ def zoo_grounds():
     # Gorilla World sign at the west end of the rail, facing the path
     for sx in (-1, 1): cyl('signpost', 0.05, 1.9, (-15.2 + sx * 1.4, -2.7, 0.95), '#5a4632', verts=8)
     box('signbd', (3.4, 0.08, 0.85), (-15.2, -2.7, 1.55), '#14532d')
-    plane_img('gw_sign', 3.3, 0.82, (-15.2, -2.76, 1.55), (math.pi / 2, 0, math.pi), 'h_sign.png')
+    plane_img('gw_sign', 3.3, 0.82, (-15.2, -2.76, 1.55), (math.pi / 2, 0, 0), 'h_sign.png')
     # elephant yard hint, far west behind a fence
     box('elefence', (0.15, 20, 1.1), (-24.5, -8, 0.55), '#6a5a48')
     for k in range(6): box('elepost', (0.18, 0.18, 1.2), (-24.5, -17 + k * 3.6, 0.6), '#5a4a3a')
@@ -283,7 +285,7 @@ def zoo_backdrop():
     pavilion(-14, 46, 11, 7, 5.2, wall='#e6ddca', roof='#7a4a26', rot=0.0)
     pavilion(16, 49, 13, 8, 6.0, wall='#dccdb2', roof='#5f4630', rot=0.0)
     pavilion(0, -45, 18, 7, 5.5, wall='#e6ddca', roof='#7a4a26', rot=math.pi)
-    plane_img('entsign', 9.0, 2.2, (0, -41.35, 4.6), (math.pi / 2, 0, 0), 'h_sign.png')
+    plane_img('entsign', 9.0, 2.2, (0, -41.35, 4.6), (math.pi / 2, 0, math.pi), 'h_sign.png')
     pavilion(40, 28, 12, 7, 5.6, wall='#e6ddca', roof='#7a4a26', rot=-math.pi / 2)
     pavilion(-42, 12, 12, 7, 5.6, wall='#dccdb2', roof='#5f4630', rot=math.pi / 2)
     # the tall sign tower behind the gorilla wall, dead centre
@@ -328,7 +330,7 @@ def zoo_paths():
         tree(x, y, s)
     # exhibit sign at the viewing path
     box('efsignbd', (0.1, 2.2, 1.5), (27.0, 2, 1.3), '#14532d')
-    plane_img('efsign', 2.1, 1.4, (26.93, 2, 1.32), (math.pi / 2, 0, math.pi / 2), 'h_info.png')
+    plane_img('efsign', 2.1, 1.4, (26.93, 2, 1.32), (math.pi / 2, 0, -math.pi / 2), 'h_info.png')
     for sy in (-1, 1): cyl('efsignpost', 0.05, 0.55, (27.0, 2 + sy * 0.85, 0.27), '#3a3a3e', verts=8)
     # elephant-yard dressing west: two trees inside the fence + a hay pile
     tree(-36, -14, 1.2); tree(-27, 0.5, 1.05)
@@ -342,7 +344,7 @@ def zoo_paths():
             cyl('kioskpost', 0.05, 2.3, (19.5 + dx, -10.2 + dy, 1.15), '#5a4632', verts=8)
     box('kioskroof', (4.4, 2.4, 0.12), (19.5, -10.2, 2.36), '#c99a2e')
     box('kiosksign', (3.4, 0.06, 0.6), (19.5, -9.14, 1.95), '#14532d')
-    plane_img('kiosksignf', 3.3, 0.55, (19.5, -9.18, 1.95), (math.pi / 2, 0, math.pi), 'h_sign.png')
+    plane_img('kiosksignf', 3.3, 0.55, (19.5, -9.10, 1.95), (math.pi / 2, 0, math.pi), 'h_sign.png')
     box('crate', (0.55, 0.55, 0.55), (17.3, -10.6, 0.27), '#b08a54')
     box('crate', (0.5, 0.5, 0.5), (17.35, -10.55, 0.8), '#a37c46')
     # wayfinding boards at the south and west junctions
@@ -427,7 +429,7 @@ def gorilla_world():
     box('keepdoor', (1.1, 0.1, 2.2), (11.5, 32.75, YARD_Z + 1.1), '#3a3230')
     box('keepwin', (1.4, 0.08, 1.0), (15.3, 32.76, YARD_Z + 2.0), '#2a3644')
     box('keeproof', (7.6, 2.0, 0.18), (13.5, 33.5, YARD_Z + 3.5), '#6a5138')
-    plane_img('keepsign', 1.8, 0.5, (11.5, 32.68, YARD_Z + 2.6), (math.pi / 2, 0, math.pi), 'h_sign.png')
+    plane_img('keepsign', 1.8, 0.5, (11.5, 32.68, YARD_Z + 2.6), (math.pi / 2, 0, 0), 'h_sign.png')
     box('keepmass', (13, 5.5, 6.8), (3, 38.5, 3.4), '#cfc4ae', img='nat_lime.png', tile=3.0)
     box('keepmassroof', (13.8, 6.3, 0.35), (3, 38.5, 6.95), '#5a3c24')
     cyl('keepvent', 0.22, 1.1, (0.5, 39.5, 7.6), '#8a8a84', verts=10)
