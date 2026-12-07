@@ -374,11 +374,11 @@
   "RUN-TRUMP-BLOCKY3D.bat": "f7d833c44e67034446ca25d8dd2cb569",
   "STOP-RENDER.bat": "a4ef3a238f44c357a1b93da76dff6232",
   "RUN-TRUMP-BLOCKY3D-CHECK.bat": "29cd3d963e7a0196bd740f5ff9e540a2",
-  "trump/blocky3d/sblocky_agent.py": "e7dfe41c6c56f09c4c0e5e3c8d2e00c1",
+  "trump/blocky3d/sblocky_agent.py": "12f188b5cc6ba17eb59ea9f881ed91ff",
   "RUN-TRUMP-AGENT.bat": "8640787d7d6c27b52fb41f589412efdc"
  },
  "run": {
   "bat": "RUN-TRUMP-AGENT.bat",
-  "id": "trump-agent-render-1"
+  "id": "trump-agent-render-2"
  }
 }
