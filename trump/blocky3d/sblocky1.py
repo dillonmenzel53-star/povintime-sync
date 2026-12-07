@@ -43,7 +43,7 @@ scene.world = world
 world.use_nodes = True
 _bg = world.node_tree.nodes['Background']
 _bg.inputs[0].default_value = (0.42, 0.64, 0.96, 1.0)
-_bg.inputs[1].default_value = 1.25
+_bg.inputs[1].default_value = 1.05
 
 sun = bpy.data.objects.new('Sun', bpy.data.lights.new('Sun', 'SUN'))
 sun.data.energy = 2.4
@@ -68,10 +68,10 @@ NAVY = mat('navy', (0.07, 0.12, 0.32)); WHITE = mat('white', (0.97, 0.97, 0.97))
 RED = mat('red', (0.80, 0.08, 0.12)); BLACK = mat('black', (0.05, 0.05, 0.06))
 BLONDE = mat('blonde', (0.98, 0.80, 0.25)); BROWN = mat('brown', (0.40, 0.26, 0.14))
 GREY = mat('grey', (0.45, 0.47, 0.50)); DARKGREY = mat('darkgrey', (0.22, 0.23, 0.25))
-BLOB = mat('blob', (0.16, 0.28, 0.13))
+BLOB = mat('blob', (0.22, 0.25, 0.20))
 SKIN_MATS = [mat('skin%d' % i, c) for i, c in enumerate(SKIN_TONES)]
 SHIRT_MATS = [mat('shirt%d' % i, c) for i, c in enumerate(SHIRT_COLS)]
-GRASS = mat('grass', (0.30, 0.62, 0.25)); DECKM = mat('deck', (0.55, 0.42, 0.32))
+GRASS = mat('grass', (0.30, 0.62, 0.25)); DECKM = mat('deck', (0.46, 0.33, 0.24))
 CHART_BLUE = mat('chartblue', (0.15, 0.35, 0.90)); ARROW = mat('arrow', (0.95, 0.55, 0.10))
 
 # ---------------------------------------------------------------- helpers
@@ -324,7 +324,7 @@ DECK_Z = 1.0
 box('ground', (0, 2, -0.25), (110, 110, 0.5), GRASS)
 box('apron', (0, 3.4, 0.02), (34, 8.0, 0.06), mat('dirt', (0.62, 0.52, 0.38)))
 box('deck', (0, 9.0, 0.50), (17, 6.5, 1.0), DECKM)
-box('backdrop', (0, 12.4, 2.6), (17, 0.5, 5.2), mat('backdropc', (0.75, 0.78, 0.82)))
+box('backdrop', (0, 12.4, 2.6), (17, 0.5, 5.2), mat('backdropc', (0.63, 0.67, 0.73)))
 box('banner', (0, 12.12, 3.6), (10, 0.06, 1.1), NAVY)
 box('podium', (0.8, 7.45, 1.55), (0.95, 0.6, 1.1), BROWN)
 box('podium_top', (0.8, 7.45, 2.13), (1.1, 0.75, 0.08), BROWN)
@@ -367,12 +367,12 @@ for cx, cy, cz, s in ((-18, 26, 17, 3.2), (14, 30, 19, 4.0), (30, 18, 15, 2.6), 
     box('cloud', (cx, cy, cz), (s * 1.8, s * 0.8, s * 0.55), WHITE)
     box('cloud2', (cx + s * 0.7, cy, cz + s * 0.3), (s * 1.1, s * 0.7, s * 0.5), WHITE)
 # bleacher rail at the POV seat
-beam('rail', (-1.8, -4.55, 2.25), (2.8, -4.55, 2.25), 0.07, GREY)
+beam('rail', (-1.8, -5.35, 2.25), (2.8, -5.35, 2.25), 0.07, GREY)
 for px in (-1.5, 2.5):
-    beam('railpost', (px, -4.55, 2.25), (px, -4.55, 1.35), 0.06, GREY)
+    beam('railpost', (px, -5.35, 2.25), (px, -5.35, 1.35), 0.06, GREY)
 
 # ---------------------------------------------------------------- crowds
-EYE = (0.5, -5.9, 3.15)
+EYE = (0.5, -6.4, 3.15)
 ROW_EMPTIES = []
 CHEER_ARMS = []          # (arm_pivot, phase)
 rng = random.Random(11)
@@ -497,15 +497,16 @@ walk_keys(TRUMP['root'], TRUMP['legL'], TRUMP['legR'], [(52.0, 0.8, 8.35), (58.5
 K(TRUMP['root'], F(59.97), loc=(-6.4, 6.0, DECK_Z))
 # ---- TRUMP torso (crouch / bend) — local keys
 TG = TRUMP['torsoG']
-K(TG, 0, loc=(0, 0, 0.62), rot=(0, 0, 0))
-K(TG, F(28.6), loc=(0, 0, 0.62), rot=(0, 0, 0))
-K(TG, F(30.0), loc=(0, -0.07, 0.30), rot=(0.55, 0, 0))
-K(TG, F(44.0), loc=(0, -0.07, 0.30), rot=(0.55, 0, 0))
-K(TG, F(46.0), loc=(0, 0, 0.62), rot=(0, 0, 0))
-K(TG, F(47.4), loc=(0, 0, 0.62), rot=(0, 0, 0))
-K(TG, F(47.9), loc=(0, -0.05, 0.47), rot=(0.50, 0, 0))   # shoes bend
-K(TG, F(48.9), loc=(0, 0, 0.62), rot=(0, 0, 0))
-K(TG, F(59.97), loc=(0, 0, 0.62), rot=(0, 0, 0))
+TG0 = TG.location.copy()   # build-local base (keep-transform parenting): keyframe TG0 + root-frame deltas ONLY
+K(TG, 0, loc=TG0, rot=(0, 0, 0))
+K(TG, F(28.6), loc=TG0, rot=(0, 0, 0))
+K(TG, F(30.0), loc=(TG0.x, TG0.y - 0.07, TG0.z - 0.32), rot=(0.55, 0, 0))
+K(TG, F(44.0), loc=(TG0.x, TG0.y - 0.07, TG0.z - 0.32), rot=(0.55, 0, 0))
+K(TG, F(46.0), loc=TG0, rot=(0, 0, 0))
+K(TG, F(47.4), loc=TG0, rot=(0, 0, 0))
+K(TG, F(47.9), loc=(TG0.x, TG0.y - 0.05, TG0.z - 0.15), rot=(0.50, 0, 0))   # shoes bend
+K(TG, F(48.9), loc=TG0, rot=(0, 0, 0))
+K(TG, F(59.97), loc=TG0, rot=(0, 0, 0))
 # ---- TRUMP head looks
 HG = TRUMP['headG']
 for fr, rz in ((0, 0.0), (F(13), 0.12), (F(16), -0.10), (F(19), 0.08), (F(20.5), 0.10),
@@ -541,12 +542,13 @@ for ai, A in enumerate(AGENTS):
         walk_keys(A['root'], A['legL'], A['legR'], [(52.0, rx, ry), (58.5, ex, ey)], DECK_Z)
     K(A['root'], F(59.97), loc=(ex, ey, DECK_Z))
     TG2 = A['torsoG']
-    K(TG2, 0, loc=(0, 0, 0.60), rot=(0, 0, 0))
-    K(TG2, F(30.0), loc=(0, 0, 0.60), rot=(0, 0, 0))
-    K(TG2, F(31.0), loc=(0, -0.05, 0.34), rot=(0.50, 0, 0))
-    K(TG2, F(44.0), loc=(0, -0.05, 0.34), rot=(0.50, 0, 0))
-    K(TG2, F(46.0), loc=(0, 0, 0.60), rot=(0, 0, 0))
-    K(TG2, F(59.97), loc=(0, 0, 0.60), rot=(0, 0, 0))
+    A0 = TG2.location.copy()   # build-local base (keep-transform parenting)
+    K(TG2, 0, loc=A0, rot=(0, 0, 0))
+    K(TG2, F(30.0), loc=A0, rot=(0, 0, 0))
+    K(TG2, F(31.0), loc=(A0.x, A0.y - 0.05, A0.z - 0.26), rot=(0.50, 0, 0))
+    K(TG2, F(44.0), loc=(A0.x, A0.y - 0.05, A0.z - 0.26), rot=(0.50, 0, 0))
+    K(TG2, F(46.0), loc=A0, rot=(0, 0, 0))
+    K(TG2, F(59.97), loc=A0, rot=(0, 0, 0))
     for arm in ('armL', 'armR'):
         K(A[arm], 0, rot=(0, 0, 0))
         K(A[arm], F(30.0), rot=(0, 0, 0))
@@ -687,6 +689,12 @@ if CHECK:
         bpy.context.view_layer.update()
         samples += 1
         cam_pos = CAM.matrix_world.translation
+        for R in [TRUMP] + AGENTS:
+            rp = R['root'].matrix_world.translation; hp = R['headG'].matrix_world.translation
+            if ((hp.x - rp.x) ** 2 + (hp.y - rp.y) ** 2) ** 0.5 > 1.3 or hp.z < rp.z + 0.8:
+                problems += 1
+                print('BLOCKY_CHECK rig-displaced frame', f, R['root'].name,
+                      tuple(round(v, 2) for v in hp), tuple(round(v, 2) for v in rp))
         for root in FIG_ROOTS:
             if root.matrix_world.translation.z < -0.02:
                 problems += 1
