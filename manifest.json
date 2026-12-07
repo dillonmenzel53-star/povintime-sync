@@ -376,7 +376,7 @@
   "RUN-TRUMP-BLOCKY3D-CHECK.bat": "bb696c003a2a2d0aea4614e8db18c13d"
  },
  "run": {
-  "bat": "RUN-TRUMP-BLOCKY3D-CHECK.bat",
-  "id": "trump-blocky3d-check-2"
+  "bat": "RUN-TRUMP-BLOCKY3D.bat",
+  "id": "trump-blocky3d-render-2"
  }
 }
