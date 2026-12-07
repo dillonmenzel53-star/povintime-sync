@@ -325,7 +325,16 @@ DECK_Z = 1.0
 box('ground', (0, 2, -0.25), (110, 110, 0.5), GRASS)
 box('apron', (0, 3.4, 0.02), (34, 8.0, 0.06), mat('dirt', (0.62, 0.52, 0.38)))
 box('deck', (0, 9.0, 0.50), (17, 6.5, 1.0), DECKM)
-box('backdrop', (0, 12.4, 2.6), (17, 0.5, 5.2), mat('backdropc', (0.36, 0.45, 0.66)))
+box('backdrop', (0, 12.4, 2.6), (17, 0.5, 5.2), mat('backdropc', (0.24, 0.34, 0.68)))
+# emissive sky backdrop: flat saturated orange, unlit — decouples sky brightness from world ambient
+def emit_mat(name, rgb):
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    nt = m.node_tree; nt.nodes.clear()
+    em = nt.nodes.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (*rgb, 1.0)
+    em.inputs['Strength'].default_value = 1.0
+    out = nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(em.outputs['Emission'], out.inputs['Surface'])
+    return m
+box('sky', (0, 55, 26), (420, 0.5, 130), emit_mat('sky', (1.0, 0.50, 0.12)))
 box('banner', (0, 12.12, 3.6), (10, 0.06, 1.1), NAVY)
 box('podium', (0.8, 7.45, 1.44), (0.95, 0.6, 0.88), BROWN)
 box('podium_top', (0.8, 7.45, 1.92), (1.1, 0.75, 0.08), BROWN)
