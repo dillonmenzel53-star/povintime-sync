@@ -368,10 +368,12 @@
   "trump/tex/t_banner.png.b64": "78062ded1eb1119cbae92433533e7336",
   "trump/tex/t_chart.png.b64": "4e0b57a318b4f51a583a68eb5d589333",
   "trump/tprops.py": "9b2bc5c61093885353147b95a5e4a1c5",
-  "trump/tv1lines.json": "f25dc4961f45a75bc65306111964ae0e"
+  "trump/tv1lines.json": "f25dc4961f45a75bc65306111964ae0e",
+  "RUN-TRUMP-BLOCKY3D-STILLS.bat": "13df391416b6f2fd487305425e1c66bd",
+  "trump/blocky3d/sblocky1.py": "7db7630963a7d4d4c3e702d8419035fe"
  },
  "run": {
-  "bat": "RUN-TRUMP-P1.bat",
-  "id": "trump-p1-render-2"
+  "bat": "RUN-TRUMP-BLOCKY3D-STILLS.bat",
+  "id": "trump-blocky3d-stills-1"
  }
 }
