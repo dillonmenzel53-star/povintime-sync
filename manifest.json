@@ -371,7 +371,8 @@
   "trump/tv1lines.json": "f25dc4961f45a75bc65306111964ae0e",
   "RUN-TRUMP-BLOCKY3D-STILLS.bat": "13df391416b6f2fd487305425e1c66bd",
   "trump/blocky3d/sblocky1.py": "a5c088d533e689ca53ce4f0efbee285b",
-  "RUN-TRUMP-BLOCKY3D.bat": "f7d833c44e67034446ca25d8dd2cb569"
+  "RUN-TRUMP-BLOCKY3D.bat": "f7d833c44e67034446ca25d8dd2cb569",
+  "STOP-RENDER.bat": "a4ef3a238f44c357a1b93da76dff6232"
  },
  "run": {
   "bat": "STOP-RENDER.bat",
