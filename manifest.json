@@ -374,7 +374,7 @@
   "RUN-TRUMP-BLOCKY3D.bat": "f7d833c44e67034446ca25d8dd2cb569"
  },
  "run": {
-  "bat": "RUN-TRUMP-BLOCKY3D.bat",
-  "id": "trump-blocky3d-render-1"
+  "bat": "STOP-RENDER.bat",
+  "id": "blocky3d-stop-1"
  }
 }
