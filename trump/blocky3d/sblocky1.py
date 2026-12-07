@@ -609,7 +609,7 @@ def cam_target(t):
     if t < 9: return Vector((0.8, 6.0, 2.0)), 26.0
     if t < 20: return trump_head(t), 42.0
     if t < 21.5: return trump_head(t), 58.0
-    if t < 25.0: return Vector((4.3, 9.45, 3.2)), 58.0
+    if t < 25.0: return Vector((3.55, 9.45, 3.2)), 58.0
     if t < 27: return trump_head(t), 58.0
     if t < 30: return trump_head(t), 55.0
     if t < 34: return Vector((0.8, 7.6, 2.2)), 55.0
