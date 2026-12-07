@@ -355,9 +355,9 @@
   "trump/chcore.py": "0dcb9451e9b17df86dc1730bf7dd2343",
   "trump/pombase.py": "fb54fb587c86b74802b02320ec10f48b",
   "trump/povworld.py": "5f99ea64c29526c840c98cc92950d66c",
-  "trump/strump1.py": "a4d47ca3d875138a27650579ecc0a239",
-  "trump/tex/ch_sky_day.png.b64.001": "79543ec936bbe96b9519a1cf01d468e3",
-  "trump/tex/ch_sky_day.png.b64.002": "089b2f4cf61988783e1b01ff101de263",
+  "trump/strump1.py": "8e7965425661285b8daa4cb99f36280a",
+  "trump/tex/ch_sky_day.png.b64.001": "71d37e8d0af9e3fe21e34bcb577d6ea8",
+  "trump/tex/ch_sky_day.png.b64.002": "73eee6120584b47a5de491cedfb00780",
   "trump/tex/l_asphalt.png.b64.001": "98e905f070ad35d8379d873c9a083075",
   "trump/tex/l_asphalt.png.b64.002": "195cbd887f94a71e07220ae5881e58f1",
   "trump/tex/nat_grass.png.b64.001": "39db45d6906053b580c7512773b39026",
@@ -367,11 +367,11 @@
   "trump/tex/nat_hazeband.png.b64": "bb77d72480dcba982bab63ad8a683546",
   "trump/tex/t_banner.png.b64": "78062ded1eb1119cbae92433533e7336",
   "trump/tex/t_chart.png.b64": "4e0b57a318b4f51a583a68eb5d589333",
-  "trump/tprops.py": "77654a3a5b5e394d0873916b3efb86e7",
+  "trump/tprops.py": "9b2bc5c61093885353147b95a5e4a1c5",
   "trump/tv1lines.json": "f25dc4961f45a75bc65306111964ae0e"
  },
  "run": {
   "bat": "RUN-TRUMP-P1.bat",
-  "id": "trump-p1-render-1"
+  "id": "trump-p1-render-2"
  }
 }
