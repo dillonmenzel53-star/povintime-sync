@@ -443,7 +443,7 @@ TRUMP = trump_rig(9.6, 9.2, DECK_Z)
 AGENTS = [agent_rig(-2.4, 8.4, DECK_Z, 1), agent_rig(4.0, 8.4, DECK_Z, 2),
           agent_rig(-1.2, 10.6, DECK_Z, 3), agent_rig(2.8, 10.6, DECK_Z, 0)]
 AG_POST = [(-2.4, 8.4), (4.0, 8.4), (-1.2, 10.6), (2.8, 10.6)]
-AG_RING = [(0.0, 7.55), (1.65, 7.55), (0.05, 9.05), (1.6, 9.05)]
+AG_RING = [(0.0, 7.55), (2.35, 8.1), (0.05, 9.05), (1.6, 9.05)]
 AG_ESC = [(-5.2, 5.0), (-4.4, 6.9), (-7.3, 6.7), (-7.7, 4.7)]
 MEDIC = empty('MEDIC_ROOT', (11.5, -1.0, 0))
 bpy.context.view_layer.update()
@@ -556,7 +556,7 @@ AL = TRUMP['armL']
 for fr, rx in ((0, 0.0), (F(30), -0.7), (F(46), 0.0), (F(49.5), -0.5), (F(52), 0.0), (F(59.97), 0.0)):
     K(AL, fr, rot=(rx, 0, 0))
 # ---- AGENTS: posts -> head scans -> converge with the sprint -> pile -> escort
-AG_ESC_AGENT = [(-4.6, 5.7), (-2.1, 5.5), (-4.8, 7.7), (-2.3, 7.9)]
+AG_ESC_AGENT = [(-4.6, 5.7), (-1.9, 7.9), (-4.8, 7.7), (-2.3, 7.9)]
 for ai, A in enumerate(AGENTS):
     px, py = AG_POST[ai]; rx, ry = AG_RING[ai]; ex, ey = AG_ESC_AGENT[ai]
     K(A['root'], 0, loc=(px, py, DECK_Z))
