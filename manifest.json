@@ -370,13 +370,13 @@
   "trump/tprops.py": "9b2bc5c61093885353147b95a5e4a1c5",
   "trump/tv1lines.json": "f25dc4961f45a75bc65306111964ae0e",
   "RUN-TRUMP-BLOCKY3D-STILLS.bat": "13df391416b6f2fd487305425e1c66bd",
-  "trump/blocky3d/sblocky1.py": "62fc99552e869283efab6fdf9d1da376",
+  "trump/blocky3d/sblocky1.py": "9f0863d8c200957854f824ce84208250",
   "RUN-TRUMP-BLOCKY3D.bat": "f7d833c44e67034446ca25d8dd2cb569",
   "STOP-RENDER.bat": "a4ef3a238f44c357a1b93da76dff6232",
   "RUN-TRUMP-BLOCKY3D-CHECK.bat": "29cd3d963e7a0196bd740f5ff9e540a2"
  },
  "run": {
   "bat": "RUN-TRUMP-BLOCKY3D.bat",
-  "id": "trump-blocky3d-render-1"
+  "id": "trump-blocky3d-render-2"
  }
 }
