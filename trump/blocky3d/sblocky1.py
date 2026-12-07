@@ -42,13 +42,14 @@ world = bpy.data.worlds.get('World') or bpy.data.worlds.new('World')
 scene.world = world
 world.use_nodes = True
 _bg = world.node_tree.nodes['Background']
-_bg.inputs[0].default_value = (0.42, 0.64, 0.96, 1.0)
-_bg.inputs[1].default_value = 1.05
+_bg.inputs[0].default_value = (0.99, 0.60, 0.28, 1.0)   # golden-evening sky (grade pass 2026-12-07)
+_bg.inputs[1].default_value = 1.0
 
 sun = bpy.data.objects.new('Sun', bpy.data.lights.new('Sun', 'SUN'))
-sun.data.energy = 2.4
+sun.data.energy = 3.0
+sun.data.color = (1.0, 0.72, 0.45)   # warm evening sun
 sun.data.angle = 0.4
-sun.rotation_euler = (math.radians(52), math.radians(-12), math.radians(-28))
+sun.rotation_euler = (math.radians(38), math.radians(-12), math.radians(-28))
 scene.collection.objects.link(sun)
 
 # ---------------------------------------------------------------- materials
@@ -61,17 +62,17 @@ def mat(name, rgb):
     b.inputs['Roughness'].default_value = 1.0
     MATS[name] = m; return m
 
-SKIN_TONES = [(0.96, 0.78, 0.62), (0.85, 0.62, 0.45), (0.62, 0.42, 0.28), (0.98, 0.85, 0.70)]
-SHIRT_COLS = [(0.85, 0.20, 0.20), (0.20, 0.35, 0.85), (0.95, 0.95, 0.95), (0.25, 0.65, 0.30),
-              (0.95, 0.60, 0.15), (0.55, 0.30, 0.75), (0.15, 0.70, 0.70), (0.90, 0.45, 0.60)]
-NAVY = mat('navy', (0.07, 0.12, 0.32)); WHITE = mat('white', (0.97, 0.97, 0.97))
-RED = mat('red', (0.80, 0.08, 0.12)); BLACK = mat('black', (0.05, 0.05, 0.06))
-BLONDE = mat('blonde', (0.98, 0.80, 0.25)); BROWN = mat('brown', (0.40, 0.26, 0.14))
+SKIN_TONES = [(0.94, 0.72, 0.55), (0.82, 0.56, 0.38), (0.58, 0.38, 0.24), (0.96, 0.78, 0.60)]
+SHIRT_COLS = [(0.90, 0.12, 0.12), (0.10, 0.25, 0.90), (0.96, 0.96, 0.96), (0.15, 0.62, 0.22),
+              (0.98, 0.55, 0.08), (0.50, 0.20, 0.80), (0.05, 0.68, 0.68), (0.92, 0.35, 0.52)]
+NAVY = mat('navy', (0.05, 0.10, 0.38)); WHITE = mat('white', (0.97, 0.97, 0.97))
+RED = mat('red', (0.88, 0.05, 0.10)); BLACK = mat('black', (0.05, 0.05, 0.06))
+BLONDE = mat('blonde', (1.0, 0.78, 0.16)); BROWN = mat('brown', (0.40, 0.26, 0.14))
 GREY = mat('grey', (0.45, 0.47, 0.50)); DARKGREY = mat('darkgrey', (0.22, 0.23, 0.25))
 BLOB = mat('blob', (0.22, 0.25, 0.20))
 SKIN_MATS = [mat('skin%d' % i, c) for i, c in enumerate(SKIN_TONES)]
 SHIRT_MATS = [mat('shirt%d' % i, c) for i, c in enumerate(SHIRT_COLS)]
-GRASS = mat('grass', (0.30, 0.62, 0.25)); DECKM = mat('deck', (0.46, 0.33, 0.24))
+GRASS = mat('grass', (0.20, 0.52, 0.16)); DECKM = mat('deck', (0.46, 0.33, 0.24))
 CHART_BLUE = mat('chartblue', (0.15, 0.35, 0.90)); ARROW = mat('arrow', (0.95, 0.55, 0.10))
 
 # ---------------------------------------------------------------- helpers
@@ -324,7 +325,7 @@ DECK_Z = 1.0
 box('ground', (0, 2, -0.25), (110, 110, 0.5), GRASS)
 box('apron', (0, 3.4, 0.02), (34, 8.0, 0.06), mat('dirt', (0.62, 0.52, 0.38)))
 box('deck', (0, 9.0, 0.50), (17, 6.5, 1.0), DECKM)
-box('backdrop', (0, 12.4, 2.6), (17, 0.5, 5.2), mat('backdropc', (0.63, 0.67, 0.73)))
+box('backdrop', (0, 12.4, 2.6), (17, 0.5, 5.2), mat('backdropc', (0.42, 0.50, 0.68)))
 box('banner', (0, 12.12, 3.6), (10, 0.06, 1.1), NAVY)
 box('podium', (0.8, 7.45, 1.55), (0.95, 0.6, 1.1), BROWN)
 box('podium_top', (0.8, 7.45, 2.13), (1.1, 0.75, 0.08), BROWN)
@@ -409,6 +410,13 @@ for side in (-1, 1):
             doll(x, y, 0.0, rngf)
     for i in range(7):
         doll(side * (13.0 + i * 1.8), 14.5 + rngf.uniform(-0.4, 0.4), 0.0, rngf)
+# mid-field crowd: standing rows on the apron between the bleachers and the stage
+rngm = random.Random(53)
+for fy in (4.9, 6.0):
+    fx = -13.0
+    while fx < 13.0:
+        doll(fx + rngm.uniform(-0.25, 0.25), fy + rngm.uniform(-0.2, 0.2), 0.05, rngm)
+        fx += 1.15
 
 # ---------------------------------------------------------------- characters
 TRUMP = trump_rig(9.6, 9.2, DECK_Z)
@@ -598,11 +606,11 @@ def trump_head(t):
     return Vector((-6.4, 6.0, 2.59))
 
 def cam_target(t):
-    if t < 9: return Vector((0.8, 6.0, 2.0)), 22.0
-    if t < 20: return trump_head(t), 30.0
-    if t < 21.5: return trump_head(t), 52.0
-    if t < 25.0: return Vector((5.1, 9.45, 3.3)), 52.0
-    if t < 27: return trump_head(t), 52.0
+    if t < 9: return Vector((0.8, 6.0, 2.0)), 26.0
+    if t < 20: return trump_head(t), 42.0
+    if t < 21.5: return trump_head(t), 58.0
+    if t < 25.0: return Vector((4.3, 9.45, 3.2)), 58.0
+    if t < 27: return trump_head(t), 58.0
     if t < 30: return trump_head(t), 55.0
     if t < 34: return Vector((0.8, 7.6, 2.2)), 55.0
     if t < 44: return Vector((0.8, 7.4, 2.3)), 28.0
@@ -717,11 +725,13 @@ elif STILLS:
     print('BLOCKY3D_STILLS_DONE')
 else:
     scene.frame_start = FSTART; scene.frame_end = FEND
+    try: scene.render.image_settings.media_type = 'VIDEO'   # Blender 5.x: unlocks the FFMPEG file_format enum
+    except Exception: pass
     scene.render.image_settings.file_format = 'FFMPEG'
     scene.render.ffmpeg.format = 'MPEG4'
     scene.render.ffmpeg.codec = 'H264'
     scene.render.ffmpeg.constant_rate_factor = 'HIGH'
-    scene.render.ffmpeg.ffmpeg_preset = 'MEDIUM'
+    scene.render.ffmpeg.ffmpeg_preset = 'GOOD'
     out = os.path.join(OUTDIR, 'POV_Trump_Part1_blocky_raw.mp4')
     scene.render.filepath = out
     bpy.ops.render.render(animation=True)

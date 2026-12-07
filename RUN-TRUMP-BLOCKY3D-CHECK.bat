@@ -42,15 +42,15 @@ if errorlevel 1 (
 for /f "delims=" %%L in ('findstr /C:"BLOCKY_CHECK" "%HP%\gate-log-blocky3d.txt"') do echo BLOCKY3D CHECK - gate passed: %%L >> status-blocky3d.txt
 echo BLOCKY3D CHECK - step 2/2: test stills... >> status-blocky3d.txt
 echo BLOCKY3D CHECK - step 2/2: test stills... > status.txt
-rmdir /s /q "%HP%\preview2" 2>nul & mkdir "%HP%\preview2"
+rmdir /s /q "%HP%\preview3" 2>nul & mkdir "%HP%\preview3"
 set STILLS=24.0,27.8,31.5,49.3,55.0
-"%BL%" -b --factory-startup -P "%HP%\sblocky1.py" -- "%HP%\preview2" 0 1800 > "%HP%\stills-log-blocky3d.txt" 2>&1
+"%BL%" -b --factory-startup -P "%HP%\sblocky1.py" -- "%HP%\preview3" 0 1800 > "%HP%\stills-log-blocky3d.txt" 2>&1
 set STILLS=
-set /a NS=0 & for %%F in ("%HP%\preview2\f_*.png") do set /a NS+=1
+set /a NS=0 & for %%F in ("%HP%\preview3\f_*.png") do set /a NS+=1
 if %NS% EQU 0 (
   echo BLOCKY3D CHECK - FAILED: stills produced no frames - see trump\blocky3d\stills-log-blocky3d.txt >> status-blocky3d.txt
   echo BLOCKY3D CHECK - FAILED: stills - see status-blocky3d.txt >> status.txt
   exit /b 1
 )
-echo BLOCKY3D CHECK - DONE: stills=%NS% in trump\blocky3d\preview2 finished at %DATE% %TIME% >> status-blocky3d.txt
-echo BLOCKY3D CHECK - DONE: stills in trump\blocky3d\preview2 - see status-blocky3d.txt > status.txt
+echo BLOCKY3D CHECK - DONE: stills=%NS% in trump\blocky3d\preview3 finished at %DATE% %TIME% >> status-blocky3d.txt
+echo BLOCKY3D CHECK - DONE: stills in trump\blocky3d\preview3 - see status-blocky3d.txt > status.txt
