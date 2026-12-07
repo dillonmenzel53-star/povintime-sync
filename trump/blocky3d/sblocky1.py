@@ -42,12 +42,12 @@ world = bpy.data.worlds.get('World') or bpy.data.worlds.new('World')
 scene.world = world
 world.use_nodes = True
 _bg = world.node_tree.nodes['Background']
-_bg.inputs[0].default_value = (0.99, 0.60, 0.28, 1.0)   # golden-evening sky (grade pass 2026-12-07)
-_bg.inputs[1].default_value = 1.0
+_bg.inputs[0].default_value = (0.96, 0.44, 0.07, 1.0)   # deep saturated orange sky; LOW strength: world ambient was the haze source
+_bg.inputs[1].default_value = 0.30
 
 sun = bpy.data.objects.new('Sun', bpy.data.lights.new('Sun', 'SUN'))
-sun.data.energy = 3.0
-sun.data.color = (1.0, 0.72, 0.45)   # warm evening sun
+sun.data.energy = 4.5
+sun.data.color = (1.0, 0.78, 0.55)   # warm evening sun — strong directional key so contrast survives
 sun.data.angle = 0.4
 sun.rotation_euler = (math.radians(38), math.radians(-12), math.radians(-28))
 scene.collection.objects.link(sun)
@@ -62,18 +62,18 @@ def mat(name, rgb):
     b.inputs['Roughness'].default_value = 1.0
     MATS[name] = m; return m
 
-SKIN_TONES = [(0.94, 0.72, 0.55), (0.82, 0.56, 0.38), (0.58, 0.38, 0.24), (0.96, 0.78, 0.60)]
-SHIRT_COLS = [(0.90, 0.12, 0.12), (0.10, 0.25, 0.90), (0.96, 0.96, 0.96), (0.15, 0.62, 0.22),
-              (0.98, 0.55, 0.08), (0.50, 0.20, 0.80), (0.05, 0.68, 0.68), (0.92, 0.35, 0.52)]
-NAVY = mat('navy', (0.05, 0.10, 0.38)); WHITE = mat('white', (0.97, 0.97, 0.97))
-RED = mat('red', (0.88, 0.05, 0.10)); BLACK = mat('black', (0.05, 0.05, 0.06))
-BLONDE = mat('blonde', (1.0, 0.78, 0.16)); BROWN = mat('brown', (0.40, 0.26, 0.14))
+SKIN_TONES = [(0.92, 0.68, 0.50), (0.80, 0.53, 0.35), (0.55, 0.35, 0.22), (0.95, 0.75, 0.57)]
+SHIRT_COLS = [(0.92, 0.08, 0.08), (0.05, 0.20, 0.92), (0.98, 0.98, 0.98), (0.08, 0.60, 0.18),
+              (0.98, 0.52, 0.04), (0.48, 0.16, 0.85), (0.02, 0.66, 0.66), (0.94, 0.28, 0.48)]
+NAVY = mat('navy', (0.03, 0.07, 0.42)); WHITE = mat('white', (0.97, 0.97, 0.97))
+RED = mat('red', (0.95, 0.02, 0.05)); BLACK = mat('black', (0.04, 0.04, 0.05))
+BLONDE = mat('blonde', (1.0, 0.84, 0.0)); BROWN = mat('brown', (0.40, 0.26, 0.14))
 GREY = mat('grey', (0.45, 0.47, 0.50)); DARKGREY = mat('darkgrey', (0.22, 0.23, 0.25))
 BLOB = mat('blob', (0.22, 0.25, 0.20))
 SKIN_MATS = [mat('skin%d' % i, c) for i, c in enumerate(SKIN_TONES)]
 SHIRT_MATS = [mat('shirt%d' % i, c) for i, c in enumerate(SHIRT_COLS)]
-GRASS = mat('grass', (0.20, 0.52, 0.16)); DECKM = mat('deck', (0.46, 0.33, 0.24))
-CHART_BLUE = mat('chartblue', (0.15, 0.35, 0.90)); ARROW = mat('arrow', (0.95, 0.55, 0.10))
+GRASS = mat('grass', (0.16, 0.50, 0.13)); DECKM = mat('deck', (0.42, 0.28, 0.18))
+CHART_BLUE = mat('chartblue', (0.10, 0.30, 0.95)); ARROW = mat('arrow', (0.95, 0.55, 0.10))
 
 # ---------------------------------------------------------------- helpers
 def box(name, loc, size, material, rot=(0.0, 0.0, 0.0), parent=None, coll=None):
@@ -325,10 +325,10 @@ DECK_Z = 1.0
 box('ground', (0, 2, -0.25), (110, 110, 0.5), GRASS)
 box('apron', (0, 3.4, 0.02), (34, 8.0, 0.06), mat('dirt', (0.62, 0.52, 0.38)))
 box('deck', (0, 9.0, 0.50), (17, 6.5, 1.0), DECKM)
-box('backdrop', (0, 12.4, 2.6), (17, 0.5, 5.2), mat('backdropc', (0.42, 0.50, 0.68)))
+box('backdrop', (0, 12.4, 2.6), (17, 0.5, 5.2), mat('backdropc', (0.36, 0.45, 0.66)))
 box('banner', (0, 12.12, 3.6), (10, 0.06, 1.1), NAVY)
-box('podium', (0.8, 7.45, 1.55), (0.95, 0.6, 1.1), BROWN)
-box('podium_top', (0.8, 7.45, 2.13), (1.1, 0.75, 0.08), BROWN)
+box('podium', (0.8, 7.45, 1.44), (0.95, 0.6, 0.88), BROWN)
+box('podium_top', (0.8, 7.45, 1.92), (1.1, 0.75, 0.08), BROWN)
 box('podium_blob', (0.8, 6.9, 1.03), (1.6, 1.2, 0.03), BLOB)
 # chart screen + bars + arrow
 box('screen_frame', (5.1, 9.82, 3.1), (6.7, 0.18, 4.6), DARKGREY)
@@ -368,12 +368,12 @@ for cx, cy, cz, s in ((-18, 26, 17, 3.2), (14, 30, 19, 4.0), (30, 18, 15, 2.6), 
     box('cloud', (cx, cy, cz), (s * 1.8, s * 0.8, s * 0.55), WHITE)
     box('cloud2', (cx + s * 0.7, cy, cz + s * 0.3), (s * 1.1, s * 0.7, s * 0.5), WHITE)
 # bleacher rail at the POV seat
-beam('rail', (-1.8, -5.35, 2.25), (2.8, -5.35, 2.25), 0.07, GREY)
+beam('rail', (-1.8, -5.35, 2.52), (2.8, -5.35, 2.52), 0.07, GREY)
 for px in (-1.5, 2.5):
-    beam('railpost', (px, -5.35, 2.25), (px, -5.35, 1.35), 0.06, GREY)
+    beam('railpost', (px, -5.35, 2.52), (px, -5.35, 1.62), 0.06, GREY)
 
 # ---------------------------------------------------------------- crowds
-EYE = (0.5, -6.4, 3.15)
+EYE = (0.5, -6.4, 3.45)
 ROW_EMPTIES = []
 CHEER_ARMS = []          # (arm_pivot, phase)
 rng = random.Random(11)
@@ -606,16 +606,16 @@ def trump_head(t):
     return Vector((-6.4, 6.0, 2.59))
 
 def cam_target(t):
-    if t < 9: return Vector((0.8, 6.0, 2.0)), 26.0
-    if t < 20: return trump_head(t), 42.0
-    if t < 21.5: return trump_head(t), 58.0
-    if t < 25.0: return Vector((3.55, 9.45, 3.2)), 58.0
-    if t < 27: return trump_head(t), 58.0
-    if t < 30: return trump_head(t), 55.0
-    if t < 34: return Vector((0.8, 7.6, 2.2)), 55.0
+    if t < 9: return Vector((0.8, 6.0, 2.0)), 30.0
+    if t < 20: return trump_head(t), 70.0
+    if t < 21.5: return trump_head(t), 75.0
+    if t < 25.0: return Vector((3.55, 9.45, 3.2)), 66.0
+    if t < 27: return trump_head(t), 75.0
+    if t < 30: return trump_head(t), 62.0
+    if t < 34: return Vector((0.8, 7.6, 2.2)), 62.0
     if t < 44: return Vector((0.8, 7.4, 2.3)), 28.0
-    if t < 52: return trump_head(t), 55.0
-    return trump_head(t), 36.0
+    if t < 52: return trump_head(t), 80.0
+    return trump_head(t), 48.0
 
 def handheld(t):
     v = Vector((0.030 * math.sin(t * 0.9 + 1.0), 0.025 * math.sin(t * 1.1),
@@ -647,8 +647,8 @@ for f in sorted(key_frames):
     CAM.data.keyframe_insert('lens', frame=f)
 # ---- POV HANDS (camera-parented)
 REST_L = ((-0.34, -0.40, -0.55), (0.15, 0, 0)); REST_R = ((0.34, -0.40, -0.55), (0.15, 0, 0))
-CLAP_L = ((-0.15, -0.24, -0.52), (0.30, 0, 0.15)); CLAP_R = ((0.15, -0.24, -0.52), (0.30, 0, -0.15))
-PHONE_R = ((0.30, -0.20, -0.46), (0.35, 0, 0)); FIST_R = ((0.38, 0.30, -0.52), (-0.50, 0, 0))
+CLAP_L = ((-0.27, -0.36, -0.55), (0.30, 0, 0.15)); CLAP_R = ((0.27, -0.36, -0.55), (0.30, 0, -0.15))
+PHONE_R = ((0.30, -0.20, -0.46), (0.35, 0, 0)); FIST_R = ((0.34, 0.02, -0.55), (-0.50, 0, 0))
 for parts in (PARTS_L, PARTS_R_ALL):
     for o in parts: o.hide_render = True
 KV(PARTS_L, 0, False); KV(PARTS_R_ALL, 0, False)
